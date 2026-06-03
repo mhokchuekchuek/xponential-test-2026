@@ -15,3 +15,4 @@ Testing must prove that the implementation satisfies the business requirement an
 ## Business Use-Case Rules
 
 - `libs/` — see `libs/index.md`.
+- `data-ingestion/` — see `data-ingestion/index.md`.

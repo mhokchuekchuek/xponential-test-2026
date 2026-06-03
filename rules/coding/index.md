@@ -22,4 +22,11 @@ src/
 ## Business Use-Case Rules
 
 - `libs/` — see `libs/index.md`.
+- `data-ingestion/` — see `data-ingestion/index.md`.
 - `python-environment/` — see `python-environment/index.md`.
+
+## Ingestor Convention
+
+- `src/ingestor/` follows a stage/pipeline pattern: a `Pipeline` orchestrator runs
+  `BaseStage` implementations in the order declared in `pipeline.yaml`, passing a single
+  `ctx` dict through each stage. Ingestion-specific code stays out of `src/libs/`.
