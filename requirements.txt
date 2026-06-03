@@ -1,0 +1,31 @@
+# Core Framework
+pydantic==2.12.3
+dynaconf==3.2.12
+
+# LangChain / LangGraph
+langchain==1.0.2
+langchain-openai==1.0.1
+langchain-text-splitters==1.0.0
+langgraph==1.0.1
+
+# LLM Providers
+litellm==1.78.7
+openai==1.109.1
+
+# Prompt Management
+langfuse==3.8.1
+
+# Vector Store
+qdrant-client==1.15.1
+
+# PDF Processing
+PyPDF2==3.0.1
+
+# Database
+redis==6.4.0
+
+# Utilities
+python-dotenv==1.1.1
+
+# Development
+pytest==8.4.2
