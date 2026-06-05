@@ -36,7 +36,7 @@ vector store stays Qdrant (see ADR-001).
 | D. Shop-specific | UC3 | "Starbucks เปิดกี่โมง" | exact match `shop_name` → attributes |
 | E. Semantic / intent | UC4 | "ซื้อรองเท้าวิ่งได้ที่ไหน" → Nike | vector search on description/shop |
 | **F. Composite / hybrid ★** | UC1+UC2 | "sports shop ใน Icon Siam" → Nike (not Adidas) | semantic + metadata filter together |
-| G. Time-based | UC3 | "ร้านไหนยังเปิดหลัง 3 ทุ่ม" | range filter on numeric time |
+| G. Time-based | UC3 | "ร้านไหนยังเปิดหลัง 3 ทุ่ม"; "ร้านไหนเปิดตอนตีหนึ่ง" | range filter on numeric time, with cross-midnight OR logic |
 | H. Aggregation | – | "Siam Paragon มีกี่ร้าน" → 4 | count/group — weak for pure RAG |
 | I. No-answer | UC5 | "ร้านอาหารญี่ปุ่น" → none | score threshold / empty → "unavailable" |
 
@@ -45,16 +45,17 @@ forces hybrid retrieval (semantic intent + a hard mall filter).
 
 ## Mechanism → Qdrant capability (engine vs our client wrapper)
 
-The Qdrant engine covers every type we need; the gap is only in our thin client wrapper
-(`src/libs/database/vector/qdrant/main.py`), which today wraps `MatchValue` exact filters
-only. Source: Qdrant docs — Indexing (payload index types) + Filtering (Match/Range/bool clauses).
+The Qdrant engine covers every type we need. The repo wrapper
+(`src/libs/database/vector/qdrant/main.py`) now supports exact `MatchValue`, list
+`MatchAny`, numeric `Range`, and nested `_or`/`_and` boolean filter shapes. Source:
+Qdrant docs — Indexing (payload index types) + Filtering (Match/Range/bool clauses).
 
 | Type | Qdrant engine | Our client today | Gap to close |
 |------|---------------|------------------|--------------|
-| A/B/C/D exact | `Match` (`keyword`/`integer` index) | `MatchValue` ✅ | (optional) `MatchAny` for IN |
+| A/B/C/D exact | `Match` (`keyword`/`integer` index) | `MatchValue` / `MatchAny` ✅ | none |
 | E semantic | dense vector search | `search()` ✅ | none |
 | F hybrid | vector + filter in one query | `search(filter=...)` ✅ | none |
-| G range (time) | `Range` on `integer`/`float`/`datetime` index | ❌ | add `Range`; store numeric time |
+| G range (time) | `Range` on `integer`/`float`/`datetime` index plus bool clauses | range + nested OR/`should` ✅ | agent/retrieval must emit the right filter shape |
 | H aggregation | Facet API = counts only | — | simple count over one entity, do in app |
 | I no-answer | score + `is_empty`/`is_null` | score only | threshold (retrieval side) |
 
@@ -64,21 +65,23 @@ client wrapper, not the engine.
 
 ## How natural language becomes a query (no LLM-to-DB coupling)
 
-The LLM client only exposes `generate()` + `embed()`. It never builds Qdrant queries.
-Translating a question into a filter is **our retrieval code**, optionally helped by an LLM
-slot-extraction step that returns a small fixed JSON we define and validate:
+The LLM client only exposes `generate()` + `embed()`. It never builds Qdrant queries,
+and answer prompts must not include Qdrant API/filter reference syntax. Translating a
+question into a filter is **agent/retrieval code**. If LLM slot extraction is ever added,
+it must return a small fixed JSON we define and validate:
 
 ```text
 question
-  ├─ (optional) LLM slot extraction → {intent, mall_name, category, floor, open_after, ...}
+  ├─ deterministic planner or validated slots → {intent, mall_name, category, floor, open_at, ...}
   ├─ embed(intent or full question) → vector
   ├─ our code maps slots → Qdrant filter (deterministic, validated)
   └─ search(vector, filter) → context → LLM generate(answer)
 ```
 
-This is analogous to text-to-SQL but safer: the model fills a constrained slot schema we
-control instead of emitting raw query strings, so there is no invalid-query or injection
-path. Generality is lower than SQL, but the query space here is a single entity with simple,
+This is analogous to text-to-SQL only at the product level: application code owns the
+database filter syntax. If a model is ever used for slots, it fills a constrained schema
+instead of emitting raw query strings, so there is no prompt-to-Qdrant API coupling.
+Generality is lower than SQL, but the query space here is a single entity with simple,
 fully-enumerated filters — no relational complexity that would need SQL.
 
 ## What ingestion must prepare (the only ingestion-side obligations)
@@ -86,7 +89,10 @@ fully-enumerated filters — no relational complexity that would need SQL.
 1. **Normalized metadata in the payload** (B, C, D, F) — store canonical `mall_name`,
    `floor`, `category`, `shop_name`, not raw values, so exact filters match.
 2. **Numeric time alongside display** (G) — store `open_minutes` / `close_minutes` (int)
-   in addition to display `open_time` / `close_time`, so range filters work.
+   in addition to display `open_time` / `close_time`, so range filters work. Also store
+   `cross_midnight` when both time values are parseable; tests must include a
+   `22:00-02:00` fixture so the vector client/retrieval layer handles overnight hours with
+   OR/`should` filter logic.
 3. **Embed text + structured metadata together** (E, F) — each point carries both the
    combined `embed_text` (for semantic) and the individual fields (for filtering).
 

@@ -32,6 +32,34 @@ Source: `~/Downloads/shops (1).csv` (12 rows). Authoritative for MVP.
 | Siam Center | Lush | Beauty | 1 | 10:00 | 10pm |
 | Siam Paragon | H&M | Fashion | 1 | 10.00 | 22.00 |
 
+## Required test fixture edge case
+
+The provided source CSV has 12 rows and no overnight opening hours. Tests for the ingestion
+pipeline must still include an additional fixture row that crosses midnight so time-range
+metadata and Qdrant filter behavior are not accidentally designed only for same-day hours:
+
+| mall_name | shop_name | category | floor | description | open_time | close_time |
+|-----------|-----------|----------|-------|-------------|-----------|------------|
+| Siam Paragon | Night Market | Food | G | Late-night food stalls. | 10:00 PM | 2:00 AM |
+
+Expected normalized/derived values:
+
+| Field | Expected |
+|-------|----------|
+| `open_time` | `22:00` |
+| `close_time` | `02:00` |
+| `open_minutes` | `1320` |
+| `close_minutes` | `120` |
+| `cross_midnight` | `true` |
+
+This row is an accepted **test fixture requirement**, not a new source CSV row. Keep
+`data/shops.csv` aligned with the provided 12-row source unless ClickUp/source data changes.
+Implementation tests should create the overnight row in-memory or as a dedicated test
+fixture. After implementation validates this behavior, promote the reusable dataset/time
+contract to the Knowledge Layer and update source-map/freshness there. If the actual source
+dataset changes, refresh Requirements from ClickUp/source first, then update this data
+contract.
+
 ## Known data-quality issues + normalization
 
 ### 1. Mall name variants -> canonical
@@ -42,8 +70,13 @@ Source: `~/Downloads/shops (1).csv` (12 rows). Authoritative for MVP.
 | `Siam Center`, `Siam-Center` | `Siam Center` |
 | `Siam Paragon`, `SiamParagon` | `Siam Paragon` |
 
-Implement as an explicit alias map (slug the raw value: lowercase, strip non-alphanumerics,
-then look up). Unknown malls -> keep cleaned title-case + log a warning (do not drop).
+Implement through the typed `mall` validator. The validator checks configured reference
+values first, such as existing `mall_name` payload values in the Qdrant `shops`
+collection when Docker/local init has seeded them. If no reference mapping exists, it uses
+the first corrected/canonical value observed for that mall group in the current batch.
+The validator records `{wrong_version: correct_version}` corrections for downstream
+normalization. Unknown mall values are not row-fatal; keep the row, record a
+warning/check miss, and let the normalizer apply the configured fallback.
 
 ### 2. Time formats -> one canonical format
 
@@ -62,6 +95,7 @@ Normalize all to 24-hour `HH:MM`:
 | `22:00`, `2200`, `22.00` | `22:00` |
 | `21.30` | `21:30` |
 | `8:00 PM` | `20:00` |
+| `2:00 AM` | `02:00` |
 
 Unparseable time -> store `null` and log; do not guess.
 
@@ -86,7 +120,8 @@ Each row becomes one searchable document:
   floor, description, and normalized hours.
 - Metadata (for filtering / source display): `mall_name`, `shop_name`, `category`,
   `floor`, `open_time`, `close_time` (display `HH:MM`), plus numeric `open_minutes`,
-  `close_minutes` (int, minutes from midnight) to support time **range** queries.
+  `close_minutes` (int, minutes from midnight), and `cross_midnight` when both time
+  values are parseable, to support time **range** queries.
 
 Metadata values are the **canonical / normalized** forms so exact filters match; see
 `query-space.md` for which query types each field serves.

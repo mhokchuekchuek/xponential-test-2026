@@ -8,7 +8,7 @@ All application logic should live under `src/`.
 src/
   libs/        # shared reusable utilities, clients, providers, base abstractions
   ingestor/    # data ingestion flows, parsers, validators, ingestion pipelines
-  agents/      # agent workflows, prompts, orchestration, tool usage logic
+  mall_chatbot/ # chatbot API, workflows, prompts, orchestration, tool usage logic
 ```
 
 ## Shared Rules
@@ -16,7 +16,7 @@ src/
 - Keep business-specific behavior out of `src/libs/`.
 - Prefer small typed interfaces and provider implementations over hardcoded vendor logic.
 - Use repo-local rules in the most specific matching folder before general coding rules.
-- Do not copy upstream files blindly; adapt names, dependencies, and validation to this repo.
+- Do not copy code blindly from any source; adapt names, dependencies, and validation to this repo.
 - Use `uv venv` for Python virtual environments and pin dependencies in `requirements.txt` with specific versions.
 
 ## Business Use-Case Rules

@@ -1,0 +1,5 @@
+case_id,passed,response_status,failed_checks,source_shop_names,response
+hybrid_sports_icon_siam,True,200,,Nike,"The sports shop in Icon Siam is Nike, located on the 1st floor. It offers athletic footwear, running shoes, and sports apparel. The shop is open from 10:00 to 22:00."
+no_answer_japanese_restaurant,True,200,,,I do not have that information in the available shop data.
+count_sports_icon_siam,True,200,,Nike,"There are 1 matching ICONSIAM, Sports shop in the available shop data."
+shop_specific_starbucks_hours,True,200,,Starbucks,The opening hours for Starbucks at ICONSIAM are from 08:00 to 22:00.

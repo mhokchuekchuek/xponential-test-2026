@@ -2,95 +2,99 @@
 
 ## Purpose
 
-Prove that the ingestion pipeline satisfies the business requirement: raw `shops.csv`
-is validated, cleaned/normalized, turned into one document per shop, and stored idempotently.
-Tests must verify behavior (cleaning correctness, contracts), not only that code runs.
+Prove that ingestion behavior satisfies the active data contract, not merely that the
+pipeline runs. Dataset-specific cases come from the active requirement or contract docs;
+this rule file stays generic.
 
 ## Source Basis
 
 - Coding rules: `rules/coding/data-ingestion/index.md`.
-- Data shape + normalization tables: `requirements/data-ingestion/data-shape.md`.
-- Behavioral contract: `requirements/data-ingestion/business-requirement.md`.
-- Existing in-repo precedent: `tests/libs/database/sql` runs a real SQLite client
-  in-process (integration style, no mocks).
+- Architecture docs: `docs/data-ingestion/pipeline.md`.
+- Data-contract guide: `docs/data-ingestion/data-contract.md`.
+- Active task/requirement supplies concrete field names, aliases, and expected examples.
 
 ## Test Strategy: integration-first
 
-The ingestion layer is tested with **integration tests** — the real pipeline and real
-stages run end-to-end against in-process dependencies. There is **no separate unit-test
-layer and no service mocking**.
+The ingestion layer is tested with integration tests: the real pipeline and real stages run
+end-to-end against in-process dependencies. Keep remote services out of the default test
+run.
 
-- **Vector store**: use Qdrant in-memory mode (`:memory:`) so writer/idempotency run in
-  the test process without a container or network.
-- **Embedding**: use a deterministic fake/stub embedder (e.g. hash text → fixed-length
-  float vector). Tests must not call the litellm proxy or any paid/remote embedding API.
-- **Exception — normalization is tested directly**: mall-name and time normalization are
-  the graded core. Call the normalizer's functions directly with input → expected output,
-  in addition to exercising them through the pipeline. Do not route these assertions
-  through a mock; they are pure functions.
+- Use in-process or lightweight fake implementations for external modules.
+- Use deterministic fake embeddings for default tests.
+- Run pure normalization/parsing functions directly when they are core business logic.
+- Prefer real lightweight fakes over `unittest.mock` for LLM/vector dependencies.
 
-Do not introduce `unittest.mock` for the LLM client or vector store. If a dependency
-cannot run in-process, prefer a real lightweight fake over a mock.
+## Test layout: `tests/unit` vs `tests/integration`
+
+Tests are split by scope, not by source mirror:
+
+- `tests/unit/**` — pure, single-unit tests with no cross-stage wiring (typed
+  normalizer/validator modules, `src/libs` selectors). Fast and dependency-free.
+- `tests/integration/**` — the real pipeline wired across stages.
+  - `tests/integration/ingestor/test_pipeline.py` — hermetic end-to-end (Qdrant
+    `:memory:` + fake embedder); runs in the default suite.
+  - `tests/integration/ingestor/test_pipeline_live.py` — opt-in live run against real
+    Qdrant + litellm, guarded by `RUN_INGESTOR_LIVE_INTEGRATION=1`.
+
+`make test` runs everything hermetically; `make test-unit` / `make test-integration`
+run one half; `make test-live` enables the opt-in live test.
 
 ## Required Tests
 
-### Normalization (direct, highest priority — graded by the exercise)
+### Contract behavior
 
-- **Mall name** — every raw variant maps to the correct canonical:
-  `Icon Siam` / `icon-siam` / `ICONSIAM` → `ICONSIAM`;
-  `Siam Center` / `Siam-Center` → `Siam Center`;
-  `Siam Paragon` / `SiamParagon` → `Siam Paragon`.
-  An unknown mall is kept (cleaned) and logged, not dropped.
-- **Time** — every raw format maps to `HH:MM` 24h:
-  `10:00 AM`/`10am`/`10.00` → `10:00`; `9.30` → `09:30`; `0900` → `09:00`;
-  `10:00 PM`/`10pm` → `22:00`; `2200`/`22.00` → `22:00`; `21.30` → `21:30`;
-  `8:00 PM` → `20:00`. An unparseable value → `null` + log.
-- **Floor** — numeric and `G`/`M` are preserved as-is (no coercion).
+- Required-field blanks are reported as validation issues, not row drops.
+- Missing schema columns fail fast.
+- Unknown or unparseable values follow the contract's non-destructive policy.
+- The validator preserves every source row; `ctx["corrections"]` is produced for the
+  normalizer.
+- Rows with data-quality issues are still normalized, built, and written with trace
+  metadata.
 
-### Pipeline integration (run the real pipeline)
+### Pipeline behavior
 
-- **Validation** — a row missing `shop_name` or `mall_name` (or blank) ends up in
-  `ctx["rejected"]`, not in the vector store.
-- **Input contract** — a CSV missing a schema column makes the validator fail fast.
-- **Partial failure** — a batch with one bad row still processes the good rows; the bad
-  row appears in `ctx["rejected"]`.
-- **Bad-record behavior** — a record with a null required field is never embedded /
-  written.
-- **Document build** — every valid row becomes exactly one document with the configured
-  metadata keys and a combined `embed_text`.
-- **Idempotency / duplicate** — running the pipeline twice against the same `:memory:`
-  store yields the same stable ids from `(canonical_mall, shop_name)` and no duplicate
-  points (upsert). Assert by counting points and comparing ids before/after the second run.
-- **Stage IO check** — a stage given a `ctx` missing its required input returns `False`
-  (short-circuit) and does not raise.
-- **Order + enabled** — the `Pipeline` runs stages in `pipeline.yaml` order and skips
-  `enabled: false`.
+- Every enabled stage runs in `pipeline.yaml` order.
+- Disabled stages are skipped.
+- A stage with missing required `ctx` input returns `False` and does not raise.
+- The pipeline short-circuits when a stage returns `False`.
 
-### Live (smoke only, optional, not in the default run)
+### Document/write behavior
 
-- A separate, opt-in smoke test may run the real litellm proxy + Qdrant container to
-  confirm wiring. It must be skippable (e.g. guarded by an env flag) and must not be part
-  of `python3 -m unittest discover -s tests`.
+- Each valid source record becomes exactly one configured document.
+- Document ids are deterministic from configured natural-key fields.
+- Metadata contains the configured normalized fields required by downstream retrieval.
+- Re-running ingestion upserts the same logical records without duplicates.
+
+### Optional live integration
+
+Live tests against real external services are opt-in only. Guard them with an env flag and
+exclude them from the default `python3 -m unittest discover -s tests` run (use a pytest
+`skipif` on the flag so the module is collected only by pytest, not by unittest discovery).
+
+The ingestion live integration lives in
+`tests/integration/ingestor/test_pipeline_live.py`. It runs the real pipeline
+against a real Qdrant server and a real litellm proxy (1536-dim embeddings) and is enabled
+with `RUN_INGESTOR_LIVE_INTEGRATION=1` after `docker compose up -d qdrant litellm`. It must
+verify the non-destructive contract on the live engine: every source row becomes one point,
+reruns stay idempotent, and overnight/time-range filters work through the real Qdrant
+`should`/OR filter shape.
 
 ## Required Verification
 
-- Build small in-memory DataFrames from the real raw variants (see `data-shape.md`), not
-  the full CSV file, so cases are explicit.
+- Build small in-memory datasets from the active contract examples; do not rely only on a
+  full source file fixture.
 - Run `python3 -m unittest discover -s tests` before handoff; the default run must pass
-  without any container, network, or API key.
+  without containers, network access, or API keys.
 
 ## Verification Checklist
 
-- [ ] Mall-name normalization tested directly, covering all raw variants + unknown-mall.
-- [ ] Time normalization tested directly, covering all raw formats + unparseable case.
-- [ ] Floor values asserted unchanged.
-- [ ] Validation: missing/blank `shop_name`/`mall_name` → `ctx["rejected"]` (via pipeline).
-- [ ] Input-contract: missing schema column → validator fails fast.
-- [ ] Partial-failure: good rows processed, bad row in `ctx["rejected"]`.
-- [ ] Bad-record: null required field never embedded/written.
-- [ ] Document build: one document per valid row with configured metadata + `embed_text`.
-- [ ] Idempotency: second run → same ids, no duplicate points (Qdrant `:memory:`).
-- [ ] Stage short-circuit: missing ctx input → `process` returns `False`.
-- [ ] Order/enabled: yaml order honored, disabled stage skipped.
-- [ ] No `unittest.mock` for LLM/vector; deterministic fake embedder + `:memory:` store.
-- [ ] `python3 -m unittest discover -s tests` passes with no container/network/API key.
+- [ ] Contract-required blanks are reported as issues without dropping the row.
+- [ ] Schema mismatch fails fast.
+- [ ] Normalization/parsing cases from the active contract are tested directly.
+- [ ] Validator preserves row count and produces `ctx["corrections"]`.
+- [ ] Rows with data-quality issues are still embedded and written with trace metadata.
+- [ ] Document build matches configured id/text/metadata fields.
+- [ ] Idempotency: second run produces same ids and no duplicate points.
+- [ ] Stage short-circuit and order/enabled behavior are covered.
+- [ ] Default tests avoid remote services, containers, and API keys.
+- [ ] `python3 -m unittest discover -s tests` passes.

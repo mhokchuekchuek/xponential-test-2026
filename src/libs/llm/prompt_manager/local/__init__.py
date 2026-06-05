@@ -1,0 +1,1 @@
+"""Local prompt manager provider."""

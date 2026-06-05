@@ -20,6 +20,8 @@ class VectorStoreClient(BaseVectorStore):
         vector_size: int = 1536,
         distance: str = "Cosine",
         create_collection: bool = True,
+        location: str | None = None,
+        recreate_on_vector_size_mismatch: bool = False,
     ):
         try:
             from qdrant_client import QdrantClient
@@ -35,14 +37,21 @@ class VectorStoreClient(BaseVectorStore):
         self.collection_name = collection_name
         self.vector_size = vector_size
         self.distance = distance
+        self.location = location
+        self.recreate_on_vector_size_mismatch = recreate_on_vector_size_mismatch
 
-        self.client = QdrantClient(host=host, port=port)
+        # In-process mode (e.g. ":memory:") runs without a server, for tests.
+        if location is not None:
+            self.client = QdrantClient(location=location)
+        else:
+            self.client = QdrantClient(host=host, port=port)
 
         if create_collection:
             self._ensure_collection()
 
         logger.info(
-            "Qdrant client initialized (host=%s:%d, collection=%s, vector_size=%d)",
+            "Qdrant client initialized (location=%s, host=%s:%d, collection=%s, vector_size=%d)",
+            location or "server",
             host,
             port,
             collection_name,
@@ -67,12 +76,16 @@ class VectorStoreClient(BaseVectorStore):
             existing_size = collection_info.config.params.vectors.size
 
             if existing_size != self.vector_size:
-                logger.warning(
-                    "Collection '%s' has wrong vector size (existing=%d, expected=%d). Recreating...",
-                    self.collection_name,
-                    existing_size,
-                    self.vector_size,
+                message = (
+                    f"Collection '{self.collection_name}' has wrong vector size "
+                    f"(existing={existing_size}, expected={self.vector_size}). "
+                    "Reindex the collection or set recreate_on_vector_size_mismatch=True "
+                    "for disposable/local data."
                 )
+                if not self.recreate_on_vector_size_mismatch:
+                    raise ValueError(message)
+
+                logger.warning("%s Recreating...", message)
                 self.client.delete_collection(collection_name=self.collection_name)
                 self.client.create_collection(
                     collection_name=self.collection_name,
@@ -90,6 +103,28 @@ class VectorStoreClient(BaseVectorStore):
                 ),
             )
             logger.info("Created collection '%s'", self.collection_name)
+
+    def create_payload_index(self, field_schema: dict[str, str]) -> None:
+        """Create payload indexes for fields so filters are index-backed.
+
+        ``field_schema`` maps payload field name → Qdrant schema type
+        (e.g. ``keyword``, ``integer``, ``float``, ``datetime``, ``bool``).
+        Indexes should be created before ingesting data. Safe to call repeatedly.
+        """
+        for field_name, schema_type in field_schema.items():
+            try:
+                self.client.create_payload_index(
+                    collection_name=self.collection_name,
+                    field_name=field_name,
+                    field_schema=schema_type,
+                )
+            except Exception as exc:  # already exists / mode without index support
+                logger.debug(
+                    "Skipped payload index for '%s' (%s): %s",
+                    field_name,
+                    schema_type,
+                    exc,
+                )
 
     def add(
         self,
@@ -120,7 +155,101 @@ class VectorStoreClient(BaseVectorStore):
             collection_name=self.collection_name,
             points=points,
         )
-        logger.info("Added %d points to collection '%s'", len(points), self.collection_name)
+        logger.info(
+            "Added %d points to collection '%s'", len(points), self.collection_name
+        )
+
+    @classmethod
+    def _build_filter(cls, filter: dict[str, Any] | None):
+        """Build a Qdrant Filter from a simple dict.
+
+        Each ``{key: value}`` becomes a condition based on the value type:
+
+        - scalar (str/int/bool) → exact ``MatchValue``
+        - list → ``MatchAny`` (IN)
+        - dict with ``gte``/``lte``/``gt``/``lt`` keys → ``Range``
+
+        Two reserved keys express boolean clauses, each taking a list of nested
+        filter dicts:
+
+        - ``_or`` → ``should`` (match any nested filter), e.g. cross-midnight
+          "open at X": ``{"_or": [{"open_minutes": {"lte": q}, ...}, {...}]}``
+        - ``_and`` → ``must`` (match all nested filters)
+        """
+        if not filter:
+            return None
+
+        from qdrant_client.models import Filter
+
+        must, should = cls._build_conditions(filter)
+        if not must and not should:
+            return None
+        return Filter(must=must or None, should=should or None)
+
+    @classmethod
+    def _build_conditions(cls, filter: dict[str, Any]):
+        """Return ``(must, should)`` condition lists for one filter dict."""
+        from qdrant_client.models import (
+            FieldCondition,
+            MatchAny,
+            MatchValue,
+            Range,
+        )
+
+        must: list[Any] = []
+        should: list[Any] = []
+
+        for key, value in filter.items():
+            if key == "_or":
+                should.extend(cls._build_filter(sub) for sub in value)
+            elif key == "_and":
+                must.extend(cls._build_filter(sub) for sub in value)
+            elif isinstance(value, dict) and value.keys() & {"gte", "lte", "gt", "lt"}:
+                must.append(
+                    FieldCondition(
+                        key=key,
+                        range=Range(
+                            gt=value.get("gt"),
+                            gte=value.get("gte"),
+                            lt=value.get("lt"),
+                            lte=value.get("lte"),
+                        ),
+                    )
+                )
+            elif isinstance(value, (list, tuple)):
+                must.append(FieldCondition(key=key, match=MatchAny(any=list(value))))
+            else:
+                must.append(FieldCondition(key=key, match=MatchValue(value=value)))
+
+        return must, should
+
+    def list_payload_values(self, field_name: str, limit: int = 1000) -> set[str]:
+        """Return the distinct payload values for ``field_name`` in the collection.
+
+        Used as a reference source (e.g. existing canonical ``mall_name`` values).
+        Loaded once per run by callers; returns an empty set when the collection
+        is missing or empty so callers can fall back gracefully.
+        """
+        values: set[str] = set()
+        try:
+            records, _ = self.client.scroll(
+                collection_name=self.collection_name,
+                limit=limit,
+                with_payload=True,
+                with_vectors=False,
+            )
+        except Exception as exc:
+            logger.debug(
+                "list_payload_values('%s') failed: %s", field_name, exc
+            )
+            return values
+
+        for record in records:
+            payload = record.payload or {}
+            value = payload.get(field_name)
+            if value is not None and value != "":
+                values.add(value)
+        return values
 
     def search(
         self,
@@ -128,15 +257,7 @@ class VectorStoreClient(BaseVectorStore):
         k: int = 5,
         filter: dict[str, Any] | None = None,
     ) -> list[dict[str, Any]]:
-        from qdrant_client.models import FieldCondition, Filter, MatchValue
-
-        qdrant_filter = None
-        if filter:
-            conditions = [
-                FieldCondition(key=key, match=MatchValue(value=value))
-                for key, value in filter.items()
-            ]
-            qdrant_filter = Filter(must=conditions)
+        qdrant_filter = self._build_filter(filter)
 
         search_result = self.client.search(
             collection_name=self.collection_name,
@@ -195,13 +316,7 @@ class VectorStoreClient(BaseVectorStore):
         with_vectors: bool = False,
         limit: int = 1,
     ) -> list[dict[str, Any]]:
-        from qdrant_client.models import FieldCondition, Filter, MatchValue
-
-        conditions = [
-            FieldCondition(key=key, match=MatchValue(value=value))
-            for key, value in filter.items()
-        ]
-        qdrant_filter = Filter(must=conditions)
+        qdrant_filter = self._build_filter(filter)
 
         records, _ = self.client.scroll(
             collection_name=self.collection_name,

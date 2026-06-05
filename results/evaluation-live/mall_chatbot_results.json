@@ -1,0 +1,369 @@
+{
+  "dataset": "mall_chatbot",
+  "dataset_path": "/Users/sahassawas.tan/workspace/mhok-personal-doing/xponential-test-2026/configs/evaluation/mall_chatbot/cases.yaml",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "results": [
+    {
+      "case_id": "hybrid_sports_icon_siam",
+      "query": "Which sports shop is in Icon Siam?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Nike"
+            ]
+          }
+        },
+        {
+          "name": "forbidden_source_shop_names",
+          "passed": true,
+          "details": {
+            "present": [],
+            "actual": [
+              "Nike"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Nike"
+            ],
+            "expected_any": [
+              "Nike"
+            ]
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The sports shop in Icon Siam is Nike, located on the 1st floor. It offers athletic footwear, running shoes, and sports apparel. The shop is open from 10:00 to 22:00.",
+      "sources": [
+        {
+          "id": "11f3d8d2-b250-4e64-9659-2cab20f1a7a6",
+          "score": 0.6517826920888824,
+          "metadata": {
+            "shop_name": "Nike",
+            "mall_name": "ICONSIAM",
+            "category": "Sports",
+            "floor": "1",
+            "description": "Athletic footwear, running shoes, and sports apparel.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear, running shoes, and sports apparel. | 10:00 | 22:00"
+          },
+          "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear, running shoes, and sports apparel. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Nike"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "answer",
+            "semantic_query": "Which sports shop is in Icon Siam?",
+            "filters": {
+              "mall_name": "ICONSIAM",
+              "category": "Sports"
+            },
+            "shop_name": null,
+            "mall_name": "ICONSIAM",
+            "category": "Sports",
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "Which sports shop is in Icon Siam?",
+        "thread_id": "eval-hybrid_sports_icon_siam",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The sports shop in Icon Siam is Nike, located on the 1st floor. It offers athletic footwear, running shoes, and sports apparel. The shop is open from 10:00 to 22:00.\",\"thread_id\":\"eval-hybrid_sports_icon_siam\",\"sources\":[{\"id\":\"11f3d8d2-b250-4e64-9659-2cab20f1a7a6\",\"score\":0.6517826920888824,\"metadata\":{\"shop_name\":\"Nike\",\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\",\"floor\":\"1\",\"description\":\"Athletic footwear, running shoes, and sports apparel.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear, running shoes, and sports apparel. | 10:00 | 22:00\"},\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear, running shoes, and sports apparel. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"answer\",\"semantic_query\":\"Which sports shop is in Icon Siam?\",\"filters\":{\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\"},\"shop_name\":null,\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\",\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "no_answer_japanese_restaurant",
+      "query": "Where can I find a Japanese restaurant in Icon Siam?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "unavailable",
+          "passed": true,
+          "details": {
+            "matched_terms": [
+              "do not have",
+              "available shop data"
+            ],
+            "source_count": 0
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "I do not have that information in the available shop data.",
+      "sources": [],
+      "source_shop_names": [],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "answer",
+            "semantic_query": "Where can I find a Japanese restaurant in Icon Siam?",
+            "filters": {
+              "mall_name": "ICONSIAM"
+            },
+            "shop_name": null,
+            "mall_name": "ICONSIAM",
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": "unsupported_category"
+          }
+        }
+      ],
+      "request": {
+        "query": "Where can I find a Japanese restaurant in Icon Siam?",
+        "thread_id": "eval-no_answer_japanese_restaurant",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"I do not have that information in the available shop data.\",\"thread_id\":\"eval-no_answer_japanese_restaurant\",\"sources\":[],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"answer\",\"semantic_query\":\"Where can I find a Japanese restaurant in Icon Siam?\",\"filters\":{\"mall_name\":\"ICONSIAM\"},\"shop_name\":null,\"mall_name\":\"ICONSIAM\",\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":\"unsupported_category\"}}]}"
+    },
+    {
+      "case_id": "count_sports_icon_siam",
+      "query": "How many sports shops are in Icon Siam?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Nike"
+            ]
+          }
+        },
+        {
+          "name": "forbidden_source_shop_names",
+          "passed": true,
+          "details": {
+            "present": [],
+            "actual": [
+              "Nike"
+            ]
+          }
+        },
+        {
+          "name": "expected_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "parsed": [
+              1
+            ]
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "There are 1 matching ICONSIAM, Sports shop in the available shop data.",
+      "sources": [
+        {
+          "id": "11f3d8d2-b250-4e64-9659-2cab20f1a7a6",
+          "score": null,
+          "metadata": {
+            "shop_name": "Nike",
+            "mall_name": "ICONSIAM",
+            "category": "Sports",
+            "floor": "1",
+            "description": "Athletic footwear, running shoes, and sports apparel.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear, running shoes, and sports apparel. | 10:00 | 22:00"
+          },
+          "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear, running shoes, and sports apparel. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Nike"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "count",
+            "semantic_query": "How many sports shops are in Icon Siam?",
+            "filters": {
+              "mall_name": "ICONSIAM",
+              "category": "Sports"
+            },
+            "shop_name": null,
+            "mall_name": "ICONSIAM",
+            "category": "Sports",
+            "floor": null,
+            "is_count": true,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "count",
+          "data": {
+            "count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "How many sports shops are in Icon Siam?",
+        "thread_id": "eval-count_sports_icon_siam",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"There are 1 matching ICONSIAM, Sports shop in the available shop data.\",\"thread_id\":\"eval-count_sports_icon_siam\",\"sources\":[{\"id\":\"11f3d8d2-b250-4e64-9659-2cab20f1a7a6\",\"score\":null,\"metadata\":{\"shop_name\":\"Nike\",\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\",\"floor\":\"1\",\"description\":\"Athletic footwear, running shoes, and sports apparel.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear, running shoes, and sports apparel. | 10:00 | 22:00\"},\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear, running shoes, and sports apparel. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"count\",\"semantic_query\":\"How many sports shops are in Icon Siam?\",\"filters\":{\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\"},\"shop_name\":null,\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\",\"floor\":null,\"is_count\":true,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"count\",\"data\":{\"count\":1}}]}"
+    },
+    {
+      "case_id": "shop_specific_starbucks_hours",
+      "query": "What are the Starbucks opening hours?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Starbucks"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "08:00",
+              "22:00",
+              "hours"
+            ],
+            "expected_any": [
+              "08:00",
+              "22:00",
+              "hours"
+            ]
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The opening hours for Starbucks at ICONSIAM are from 08:00 to 22:00.",
+      "sources": [
+        {
+          "id": "2ef4d2b2-c7c2-42b8-83bf-f3b2d73c23eb",
+          "score": null,
+          "metadata": {
+            "shop_name": "Starbucks",
+            "mall_name": "ICONSIAM",
+            "category": "Cafe",
+            "floor": "G",
+            "description": "Coffee, tea, and bakery items.",
+            "open_time": "08:00",
+            "close_time": "22:00",
+            "open_minutes": 480,
+            "close_minutes": 1320,
+            "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee, tea, and bakery items. | 08:00 | 22:00"
+          },
+          "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee, tea, and bakery items. | 08:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Starbucks"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the Starbucks opening hours?",
+            "filters": {
+              "category": "Cafe",
+              "shop_name": "Starbucks"
+            },
+            "shop_name": "Starbucks",
+            "mall_name": null,
+            "category": "Cafe",
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the Starbucks opening hours?",
+        "thread_id": "eval-shop_specific_starbucks_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The opening hours for Starbucks at ICONSIAM are from 08:00 to 22:00.\",\"thread_id\":\"eval-shop_specific_starbucks_hours\",\"sources\":[{\"id\":\"2ef4d2b2-c7c2-42b8-83bf-f3b2d73c23eb\",\"score\":null,\"metadata\":{\"shop_name\":\"Starbucks\",\"mall_name\":\"ICONSIAM\",\"category\":\"Cafe\",\"floor\":\"G\",\"description\":\"Coffee, tea, and bakery items.\",\"open_time\":\"08:00\",\"close_time\":\"22:00\",\"open_minutes\":480,\"close_minutes\":1320,\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee, tea, and bakery items. | 08:00 | 22:00\"},\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee, tea, and bakery items. | 08:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the Starbucks opening hours?\",\"filters\":{\"category\":\"Cafe\",\"shop_name\":\"Starbucks\"},\"shop_name\":\"Starbucks\",\"mall_name\":null,\"category\":\"Cafe\",\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    }
+  ]
+}

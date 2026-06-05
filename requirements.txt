@@ -1,12 +1,18 @@
 # Core Framework
 pydantic==2.12.3
 dynaconf==3.2.12
+fastapi==0.115.6
+uvicorn==0.32.1
+
+# UI Demo
+streamlit==1.41.1
 
 # LangChain / LangGraph
 langchain==1.0.2
 langchain-openai==1.0.1
 langchain-text-splitters==1.0.0
 langgraph==1.0.1
+langgraph-checkpoint-sqlite==2.0.11
 
 # LLM Providers
 litellm==1.78.7
@@ -18,6 +24,9 @@ langfuse==3.8.1
 # Vector Store
 qdrant-client==1.15.1
 
+# Data Processing
+pandas==2.2.3
+
 # PDF Processing
 PyPDF2==3.0.1
 
@@ -26,6 +35,7 @@ redis==6.4.0
 
 # Utilities
 python-dotenv==1.1.1
+PyYAML==6.0.3
 
 # Development
 pytest==8.4.2

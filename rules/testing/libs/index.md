@@ -29,7 +29,7 @@ tests/
 - Do not require real external services for default test runs.
 - Do not log secrets or full prompts/payloads in tests.
 - Include at least one negative/error-path test for each selector or provider.
-- If copying from `erp-multi-agent`, add tests in this repo instead of assuming upstream behavior is already verified.
+- If adapting code from any external source, add tests in this repo instead of assuming external behavior is already verified.
 
 ## First Slice
 

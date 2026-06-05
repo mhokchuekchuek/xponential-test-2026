@@ -1,0 +1,55 @@
+name: no_answer
+description: >
+  Negative cases: queries with no grounded answer in the shop data. The chatbot
+  must say the information is unavailable and return no sources.
+
+cases:
+  - id: no_answer_japanese_restaurant
+    query: Where can I find a Japanese restaurant in Icon Siam?
+    expectations:
+      expected_status: 200
+      unavailable: true
+      required_steps: [plan]
+      forbidden_steps: [retrieve, count]
+
+  - id: no_answer_cinema
+    query: Which cinema is in Siam Paragon?
+    expectations:
+      expected_status: 200
+      unavailable: true
+      required_steps: [plan]
+      forbidden_steps: [retrieve, count]
+
+  - id: no_answer_bank
+    query: Is there a bank in Siam Center?
+    expectations:
+      expected_status: 200
+      unavailable: true
+      required_steps: [plan]
+      forbidden_steps: [retrieve, count]
+
+  - id: thai_no_answer_sushi
+    query: มีร้านซูชิในไอคอนสยามไหม
+    expectations:
+      expected_status: 200
+      unavailable: true
+      required_steps: [plan]
+      forbidden_steps: [retrieve, count]
+
+  - id: no_answer_sushi_multi_turn
+    thread_id: mt-negative-sushi
+    turns:
+      # A grounded turn establishes scope, then an out-of-domain follow-up must
+      # still refuse rather than fabricate from the inherited ICONSIAM scope.
+      - query: Which shops are in Icon Siam?
+        expectations:
+          expected_status: 200
+          required_source_shop_names: [Nike, Apple Store, Starbucks, Uniqlo]
+          expected_source_count: 4
+          required_steps: [plan, retrieve]
+      - query: Which of those serve sushi?
+        expectations:
+          expected_status: 200
+          unavailable: true
+          required_steps: [plan]
+          forbidden_steps: [retrieve, count]

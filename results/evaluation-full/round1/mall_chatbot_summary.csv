@@ -1,0 +1,57 @@
+case_id,passed,response_status,failed_checks,source_shop_names,response
+row_nike_hours,True,200,,Nike,The opening hours for Nike at ICONSIAM are from 10:00 to 22:00.
+row_apple_store_hours,True,200,,Apple Store,The opening hours for Apple Store at ICONSIAM are from 10:00 to 22:00.
+row_starbucks_hours,True,200,,Starbucks,The opening hours for Starbucks at ICONSIAM are from 08:00 to 22:00.
+row_uniqlo_hours,True,200,,Uniqlo,The opening hours for Uniqlo at ICONSIAM are from 10:00 to 22:00.
+row_zara_hours,True,200,,Zara,Zara at Siam Center is open from 10:00 to 22:00.
+row_sephora_hours,True,200,,Sephora,Sephora at Siam Center is open from 10:00 to 22:00.
+row_adidas_hours,True,200,,Adidas,The opening hours for Adidas at Siam Center are from 09:30 to 21:30.
+row_lush_hours,True,200,,Lush,Lush at Siam Center is open from 10:00 to 22:00.
+row_kinokuniya_hours,True,200,,Kinokuniya,The opening hours for Kinokuniya at Siam Paragon are from 10:00 to 22:00.
+row_gourmet_market_hours,True,200,,Gourmet Market,The opening hours for Gourmet Market at Siam Paragon are from 09:00 to 22:00.
+row_rolex_hours,True,200,,Rolex,The opening hours for Rolex at Siam Paragon are from 11:00 to 20:00.
+row_hm_hours,True,200,,H&M,The opening hours for H&M at Siam Paragon are from 10:00 to 22:00.
+category_sports_all,True,200,,Adidas|Nike,"The available sports shops are:
+
+1. Adidas
+   - Mall: Siam Center
+   - Floor: 2
+   - Description: Sports apparel and shoes
+   - Hours: 09:30 - 21:30
+
+2. Nike
+   - Mall: ICONSIAM
+   - Floor: 1
+   - Description: Athletic footwear and apparel
+   - Hours: 10:00 - 22:00"
+mall_iconsiam_all,True,200,,Apple Store|Uniqlo|Starbucks|Nike,"The shops in Icon Siam are:
+
+1. Apple Store - Floor 2, Electronics, Premium electronics and gadgets, Open 10:00 - 22:00
+2. Uniqlo - Floor 3, Fashion, Casual wear, Open 10:00 - 22:00
+3. Starbucks - Floor G, Cafe, Coffee and pastries, Open 08:00 - 22:00
+4. Nike - Floor 1, Sports, Athletic footwear and apparel, Open 10:00 - 22:00"
+floor_g_all,True,200,,Gourmet Market|Starbucks|Sephora,"The shops on floor G are:
+
+1. Gourmet Market at Siam Paragon - Supermarket, Premium groceries, open from 09:00 to 22:00.
+2. Starbucks at ICONSIAM - Cafe, Coffee and pastries, open from 08:00 to 22:00.
+3. Sephora at Siam Center - Beauty, Cosmetics and beauty products, open from 10:00 to 22:00."
+shop_specific_rolex_floor,True,200,,Rolex,Rolex is on the M floor of Siam Paragon.
+semantic_running_shoes,True,200,,Adidas|Nike,"You can buy running shoes at the following locations:
+
+1. Adidas at Siam Center, Floor 2 - Sports apparel and shoes. Open from 09:30 to 21:30.
+2. Nike at ICONSIAM, Floor 1 - Athletic footwear and apparel. Open from 10:00 to 22:00."
+hybrid_sports_icon_siam,True,200,,Nike,"The sports shop in Icon Siam is Nike, located on the 1st floor. It offers athletic footwear and apparel and is open from 10:00 to 22:00."
+time_after_9pm,False,200,"required_source_shop_names,response_contains_any,expected_source_count",Gourmet Market|Starbucks|Kinokuniya|Apple Store|Sephora,The information is unavailable in the shop data.
+time_open_at_2030,False,200,"required_source_shop_names,expected_source_count",Gourmet Market|Starbucks|Kinokuniya|Adidas|Apple Store,"The shops open at 20:30 are:
+
+1. Gourmet Market at Siam Paragon, Supermarket, open until 22:00.
+2. Starbucks at ICONSIAM, Cafe, open until 22:00.
+3. Kinokuniya at Siam Paragon, Books, open until 22:00.
+4. Apple Store at ICONSIAM, Electronics, open until 22:00.
+5. Adidas at Siam Center, Sports, open until 21:30."
+time_open_before_or_at_9am,True,200,,Gourmet Market|Starbucks,"The shops that open before or at 9am are:
+
+1. Starbucks - ICONSIAM, G, Cafe, Coffee and pastries., open_time=08:00, close_time=22:00."
+count_siam_paragon,True,200,,H&M|Gourmet Market|Rolex|Kinokuniya,There are 4 matching Siam Paragon shops in the available shop data.
+count_fashion_all,True,200,,H&M|Uniqlo|Zara,There are 3 matching Fashion shops in the available shop data.
+no_answer_japanese_restaurant,True,200,,,I do not have that information in the available shop data.

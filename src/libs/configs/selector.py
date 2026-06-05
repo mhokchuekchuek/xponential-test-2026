@@ -8,8 +8,10 @@ class ConfigSelector(BaseToolSelector):
 
     Available providers:
         - dynaconf: Dynaconf-based configuration manager
+        - yaml: YAML files with @env interpolation
     """
 
     _PROVIDERS = {
         "dynaconf": "src.libs.configs.dynaconf.main.ConfigManager",
+        "yaml": "src.libs.configs.yaml.main.ConfigManager",
     }

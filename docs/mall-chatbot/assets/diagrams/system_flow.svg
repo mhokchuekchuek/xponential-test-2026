@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="320" viewBox="0 0 980 320" role="img" aria-label="Retail RAG system flow">
+  <rect width="980" height="320" fill="#f8fafc"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#cbd5e1;stroke-width:2;rx:14}
+      .title{font:700 18px system-ui, -apple-system, Segoe UI, sans-serif;fill:#0f172a}
+      .sub{font:13px system-ui, -apple-system, Segoe UI, sans-serif;fill:#475569}
+      .line{stroke:#334155;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="40" y="42" class="title">Retail RAG Mall Chatbot</text>
+  <text x="40" y="64" class="sub">Ingestion prepares Qdrant payloads; API/UI retrieves and answers from indexed shop records.</text>
+  <rect x="40" y="105" width="140" height="78" class="box"/>
+  <text x="64" y="138" class="title">shops.csv</text>
+  <text x="64" y="160" class="sub">12 source rows</text>
+  <line x1="180" y1="144" x2="235" y2="144" class="line"/>
+  <rect x="240" y="105" width="165" height="78" class="box"/>
+  <text x="260" y="132" class="title">Ingestion</text>
+  <text x="260" y="154" class="sub">validate → normalize</text>
+  <text x="260" y="172" class="sub">build docs → write</text>
+  <line x1="405" y1="144" x2="460" y2="144" class="line"/>
+  <rect x="465" y="105" width="130" height="78" class="box"/>
+  <text x="494" y="138" class="title">Qdrant</text>
+  <text x="494" y="160" class="sub">shops index</text>
+  <line x1="595" y1="144" x2="650" y2="144" class="line"/>
+  <rect x="655" y="105" width="125" height="78" class="box"/>
+  <text x="694" y="138" class="title">API</text>
+  <text x="682" y="160" class="sub">POST /chat</text>
+  <line x1="780" y1="144" x2="835" y2="144" class="line"/>
+  <rect x="840" y="105" width="100" height="78" class="box"/>
+  <text x="874" y="138" class="title">UI</text>
+  <text x="865" y="160" class="sub">GET /</text>
+  <path d="M715 185 C715 244 500 246 500 185" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="528" y="260" class="sub">Agent plans filters in code; LLM answers only after source retrieval.</text>
+</svg>

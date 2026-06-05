@@ -33,8 +33,9 @@ generate grounded conversational answers through a REST API. Simple UI demo is a
 
 ```text
 shops.csv
-  -> clean / normalize (mall names, times, validate fields)
-  -> one document per shop (+ metadata)
+  -> validate/reference-check raw data without dropping rows
+  -> normalize/canonicalize using validator-produced corrections
+  -> one document per source row (+ metadata + validation trace)
   -> embed
   -> vector store (Chroma / FAISS / Qdrant)
   -> semantic retrieval (top-k, optional metadata match)
@@ -66,9 +67,15 @@ shops.csv
 
 ## Requirement areas
 
-- `data-ingestion/` — CSV ingestion, cleaning, document building, indexing.
+- `data-ingestion/` — CSV ingestion, non-destructive validation/reference checks,
+  normalization, document building, indexing.
+  - `pipelines/index.md` — ordered data-ingestor pipeline requirement, with one focused
+    stage requirement file per active stage (`loader`, `validator`, `normalizer`,
+    `feature_builder`, `writer`). The short-lived `cleaner` replan is superseded.
   - `query-space.md` — enumerated user query catalog (A–I) + Qdrant capability mapping;
     defines what metadata ingestion must prepare. Vector store decision: ADR-001 (Qdrant).
+- `agent-layer/` — runtime agent orchestration that retrieves from Vector DB records
+  produced by ingestion and generates grounded chat answers.
 
 ## Related ClickUp tasks
 

@@ -1,0 +1,89 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.15.1
+    ports:
+      - "${QDRANT_PORT:-6333}:6333"
+      - "${QDRANT_GRPC_PORT:-6334}:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  litellm:
+    # Official prebuilt proxy image ships the `litellm[proxy]` extras. The app
+    # Dockerfile cannot host the proxy: litellm[proxy] requires uvicorn<0.30
+    # while the app pins uvicorn==0.32.1. Keep the proxy on its own image.
+    image: ghcr.io/berriai/litellm:v1.78.5-stable
+    command:
+      - --config
+      - /app/configs/litellm/proxy_config.yaml
+      - --host
+      - 0.0.0.0
+      - --port
+      - "4000"
+    volumes:
+      - ./configs/litellm:/app/configs/litellm:ro
+    environment:
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+    ports:
+      - "${LITELLM_PORT:-4000}:4000"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command:
+      - python
+      - -m
+      - uvicorn
+      - src.mall_chatbot.api.app:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    environment:
+      SHOPS_CSV: "${SHOPS_CSV:-data/shops.csv}"
+      LITELLM_PROXY_URL: "${LITELLM_PROXY_URL:-http://litellm:4000}"
+      LITELLM_API_KEY: "${LITELLM_API_KEY:-dummy}"
+      LITELLM_COMPLETION_MODEL: "${LITELLM_COMPLETION_MODEL:-gpt-4o-mini}"
+      LITELLM_EMBEDDING_MODEL: "${LITELLM_EMBEDDING_MODEL:-text-embedding-3-small}"
+      QDRANT_HOST: "${QDRANT_HOST:-qdrant}"
+      QDRANT_PORT: "6333"
+      QDRANT_COLLECTION: "${QDRANT_COLLECTION:-shops}"
+      QDRANT_VECTOR_SIZE: "${QDRANT_VECTOR_SIZE:-1536}"
+      QDRANT_RECREATE_ON_VECTOR_SIZE_MISMATCH: "${QDRANT_RECREATE_ON_VECTOR_SIZE_MISMATCH:-false}"
+      PROMPT_MANAGER_PROVIDER: "${PROMPT_MANAGER_PROVIDER:-local}"
+      MALL_CHATBOT_PROMPT_DIR: "${MALL_CHATBOT_PROMPT_DIR:-src/mall_chatbot/prompts}"
+      MALL_CHATBOT_CHECKPOINTER_PROVIDER: "${MALL_CHATBOT_CHECKPOINTER_PROVIDER:-sqlite}"
+      MALL_CHATBOT_CHECKPOINTER_SQLITE_PATH: "${MALL_CHATBOT_CHECKPOINTER_SQLITE_PATH:-.runtime/mall_chatbot_checkpoints.sqlite}"
+    volumes:
+      - app_runtime:/app/.runtime
+    depends_on:
+      - litellm
+      - qdrant
+    ports:
+      - "${APP_PORT:-8000}:8000"
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - src/mall_chatbot/ui/app.py
+      - --server.address
+      - 0.0.0.0
+      - --server.port
+      - "8501"
+    environment:
+      MALL_CHATBOT_API_URL: "${MALL_CHATBOT_API_URL:-http://app:8000}"
+      MALL_CHATBOT_UI_URL: "${MALL_CHATBOT_UI_URL:-http://localhost:8501}"
+    depends_on:
+      - app
+    ports:
+      - "${UI_PORT:-8501}:8501"
+
+volumes:
+  qdrant_storage:
+  app_runtime:

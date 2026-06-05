@@ -1,0 +1,7 @@
+Question:
+{query}
+
+Source records:
+{context}
+
+Answer in the same language as the question. Answer concisely. If the question asks which shops match, list every shop_name from the provided source records. Mention relevant mall, floor, category, description, or hours only when supported by the source records.

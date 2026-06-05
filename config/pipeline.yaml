@@ -1,0 +1,29 @@
+pipeline:
+  stages:
+    - name: loader
+      enabled: true
+      args:
+        provider: csv
+        path: "@env SHOPS_CSV|data/shops.csv"
+
+    - name: validator
+      enabled: true
+      args:
+        schema_ref: shop
+        modules: [mall_reference]
+
+    - name: normalizer
+      enabled: true
+      args:
+        schema_ref: shop
+
+    - name: feature_builder
+      enabled: true
+      args:
+        document_ref: shop_document
+
+    - name: writer
+      enabled: true
+      args:
+        modules: [embedding, vector_store]
+        payload_index_ref: shop_payload_indexes

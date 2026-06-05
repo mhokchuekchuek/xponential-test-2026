@@ -1,0 +1,32 @@
+name: unsupported_subject_memory
+description: >
+  Multi-turn memory cases where the first turn asks for a subject outside the
+  shop dataset and a Thai follow-up changes only the mall. The bot must preserve
+  the unsupported subject and continue returning no-data, not broaden to all
+  shops in the new mall.
+
+cases:
+  - id: thai_rice_curry_then_siam_paragon
+    thread_id: mt-thai-rice-curry-mall-switch
+    turns:
+      - query: มีร้านข้าวแกงในไอคอนสยามไหม
+        expectations:
+          expected_status: 200
+          unavailable: true
+          expected_source_count: 0
+          forbidden_steps: [retrieve, count]
+          required_plan_fields:
+            mall_name: ICONSIAM
+            unsupported_subject: ข้าวแกง
+            unavailable_reason: unsupported_category
+      - query: แล้วในสยามพารากอนล่ะ
+        expectations:
+          expected_status: 200
+          unavailable: true
+          expected_source_count: 0
+          forbidden_source_shop_names: [Kinokuniya, Gourmet Market, Rolex, H&M]
+          forbidden_steps: [retrieve, count]
+          required_plan_fields:
+            mall_name: Siam Paragon
+            unsupported_subject: ข้าวแกง
+            unavailable_reason: unsupported_category

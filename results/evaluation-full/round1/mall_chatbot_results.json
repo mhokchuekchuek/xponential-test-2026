@@ -1,0 +1,3017 @@
+{
+  "dataset": "mall_chatbot",
+  "dataset_path": "/Users/sahassawas.tan/workspace/mhok-personal-doing/xponential-test-2026/configs/evaluation/mall_chatbot/cases.yaml",
+  "total": 24,
+  "passed": 22,
+  "failed": 2,
+  "results": [
+    {
+      "case_id": "row_nike_hours",
+      "query": "What are the opening hours for Nike?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Nike"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Nike",
+              "10:00",
+              "22:00",
+              "hours"
+            ],
+            "expected_any": [
+              "Nike",
+              "10:00",
+              "22:00",
+              "hours"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The opening hours for Nike at ICONSIAM are from 10:00 to 22:00.",
+      "sources": [
+        {
+          "id": "743eb179-065f-4825-9716-775602114f48",
+          "score": null,
+          "metadata": {
+            "shop_name": "Nike",
+            "mall_name": "ICONSIAM",
+            "category": "Sports",
+            "floor": "1",
+            "description": "Athletic footwear and apparel.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00"
+          },
+          "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Nike"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the opening hours for Nike?",
+            "filters": {
+              "shop_name": "Nike"
+            },
+            "shop_name": "Nike",
+            "mall_name": null,
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the opening hours for Nike?",
+        "thread_id": "eval-row_nike_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The opening hours for Nike at ICONSIAM are from 10:00 to 22:00.\",\"thread_id\":\"eval-row_nike_hours\",\"sources\":[{\"id\":\"743eb179-065f-4825-9716-775602114f48\",\"score\":null,\"metadata\":{\"shop_name\":\"Nike\",\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\",\"floor\":\"1\",\"description\":\"Athletic footwear and apparel.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00\"},\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the opening hours for Nike?\",\"filters\":{\"shop_name\":\"Nike\"},\"shop_name\":\"Nike\",\"mall_name\":null,\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "row_apple_store_hours",
+      "query": "What are the opening hours for Apple Store?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Apple Store"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Apple Store",
+              "10:00",
+              "22:00",
+              "hours"
+            ],
+            "expected_any": [
+              "Apple Store",
+              "10:00",
+              "22:00",
+              "hours"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The opening hours for Apple Store at ICONSIAM are from 10:00 to 22:00.",
+      "sources": [
+        {
+          "id": "f7fe4278-c803-4a71-9373-fd0f7a1ca6cf",
+          "score": null,
+          "metadata": {
+            "shop_name": "Apple Store",
+            "mall_name": "ICONSIAM",
+            "category": "Electronics",
+            "floor": "2",
+            "description": "Premium electronics and gadgets.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00"
+          },
+          "text": "Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Apple Store"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the opening hours for Apple Store?",
+            "filters": {
+              "category": "Electronics",
+              "shop_name": "Apple Store"
+            },
+            "shop_name": "Apple Store",
+            "mall_name": null,
+            "category": "Electronics",
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the opening hours for Apple Store?",
+        "thread_id": "eval-row_apple_store_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The opening hours for Apple Store at ICONSIAM are from 10:00 to 22:00.\",\"thread_id\":\"eval-row_apple_store_hours\",\"sources\":[{\"id\":\"f7fe4278-c803-4a71-9373-fd0f7a1ca6cf\",\"score\":null,\"metadata\":{\"shop_name\":\"Apple Store\",\"mall_name\":\"ICONSIAM\",\"category\":\"Electronics\",\"floor\":\"2\",\"description\":\"Premium electronics and gadgets.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00\"},\"text\":\"Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the opening hours for Apple Store?\",\"filters\":{\"category\":\"Electronics\",\"shop_name\":\"Apple Store\"},\"shop_name\":\"Apple Store\",\"mall_name\":null,\"category\":\"Electronics\",\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "row_starbucks_hours",
+      "query": "What are the opening hours for Starbucks?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Starbucks"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Starbucks",
+              "08:00",
+              "22:00",
+              "hours"
+            ],
+            "expected_any": [
+              "Starbucks",
+              "08:00",
+              "22:00",
+              "hours"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The opening hours for Starbucks at ICONSIAM are from 08:00 to 22:00.",
+      "sources": [
+        {
+          "id": "dcfdfbcc-0c1b-4c66-ba48-db7d641e02f8",
+          "score": null,
+          "metadata": {
+            "shop_name": "Starbucks",
+            "mall_name": "ICONSIAM",
+            "category": "Cafe",
+            "floor": "G",
+            "description": "Coffee and pastries.",
+            "open_time": "08:00",
+            "close_time": "22:00",
+            "open_minutes": 480,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00"
+          },
+          "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Starbucks"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the opening hours for Starbucks?",
+            "filters": {
+              "category": "Cafe",
+              "shop_name": "Starbucks"
+            },
+            "shop_name": "Starbucks",
+            "mall_name": null,
+            "category": "Cafe",
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the opening hours for Starbucks?",
+        "thread_id": "eval-row_starbucks_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The opening hours for Starbucks at ICONSIAM are from 08:00 to 22:00.\",\"thread_id\":\"eval-row_starbucks_hours\",\"sources\":[{\"id\":\"dcfdfbcc-0c1b-4c66-ba48-db7d641e02f8\",\"score\":null,\"metadata\":{\"shop_name\":\"Starbucks\",\"mall_name\":\"ICONSIAM\",\"category\":\"Cafe\",\"floor\":\"G\",\"description\":\"Coffee and pastries.\",\"open_time\":\"08:00\",\"close_time\":\"22:00\",\"open_minutes\":480,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00\"},\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the opening hours for Starbucks?\",\"filters\":{\"category\":\"Cafe\",\"shop_name\":\"Starbucks\"},\"shop_name\":\"Starbucks\",\"mall_name\":null,\"category\":\"Cafe\",\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "row_uniqlo_hours",
+      "query": "What are the opening hours for Uniqlo?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Uniqlo"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Uniqlo",
+              "10:00",
+              "22:00",
+              "hours"
+            ],
+            "expected_any": [
+              "Uniqlo",
+              "10:00",
+              "22:00",
+              "hours"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The opening hours for Uniqlo at ICONSIAM are from 10:00 to 22:00.",
+      "sources": [
+        {
+          "id": "6f894028-b3fc-418c-92f7-7f66c2d511e0",
+          "score": null,
+          "metadata": {
+            "shop_name": "Uniqlo",
+            "mall_name": "ICONSIAM",
+            "category": "Fashion",
+            "floor": "3",
+            "description": "Casual wear.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Uniqlo | Fashion | ICONSIAM | floor 3 | Casual wear. | 10:00 | 22:00"
+          },
+          "text": "Uniqlo | Fashion | ICONSIAM | floor 3 | Casual wear. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Uniqlo"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the opening hours for Uniqlo?",
+            "filters": {
+              "shop_name": "Uniqlo"
+            },
+            "shop_name": "Uniqlo",
+            "mall_name": null,
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the opening hours for Uniqlo?",
+        "thread_id": "eval-row_uniqlo_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The opening hours for Uniqlo at ICONSIAM are from 10:00 to 22:00.\",\"thread_id\":\"eval-row_uniqlo_hours\",\"sources\":[{\"id\":\"6f894028-b3fc-418c-92f7-7f66c2d511e0\",\"score\":null,\"metadata\":{\"shop_name\":\"Uniqlo\",\"mall_name\":\"ICONSIAM\",\"category\":\"Fashion\",\"floor\":\"3\",\"description\":\"Casual wear.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Uniqlo | Fashion | ICONSIAM | floor 3 | Casual wear. | 10:00 | 22:00\"},\"text\":\"Uniqlo | Fashion | ICONSIAM | floor 3 | Casual wear. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the opening hours for Uniqlo?\",\"filters\":{\"shop_name\":\"Uniqlo\"},\"shop_name\":\"Uniqlo\",\"mall_name\":null,\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "row_zara_hours",
+      "query": "What are the opening hours for Zara?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Zara"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Zara",
+              "10:00",
+              "22:00"
+            ],
+            "expected_any": [
+              "Zara",
+              "10:00",
+              "22:00",
+              "hours"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "Zara at Siam Center is open from 10:00 to 22:00.",
+      "sources": [
+        {
+          "id": "82e9769c-7865-447c-9faf-5b0fbe794490",
+          "score": null,
+          "metadata": {
+            "shop_name": "Zara",
+            "mall_name": "Siam Center",
+            "category": "Fashion",
+            "floor": "1",
+            "description": "Latest fashion trends.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Zara | Fashion | Siam Center | floor 1 | Latest fashion trends. | 10:00 | 22:00"
+          },
+          "text": "Zara | Fashion | Siam Center | floor 1 | Latest fashion trends. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Zara"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the opening hours for Zara?",
+            "filters": {
+              "shop_name": "Zara"
+            },
+            "shop_name": "Zara",
+            "mall_name": null,
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the opening hours for Zara?",
+        "thread_id": "eval-row_zara_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"Zara at Siam Center is open from 10:00 to 22:00.\",\"thread_id\":\"eval-row_zara_hours\",\"sources\":[{\"id\":\"82e9769c-7865-447c-9faf-5b0fbe794490\",\"score\":null,\"metadata\":{\"shop_name\":\"Zara\",\"mall_name\":\"Siam Center\",\"category\":\"Fashion\",\"floor\":\"1\",\"description\":\"Latest fashion trends.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Zara | Fashion | Siam Center | floor 1 | Latest fashion trends. | 10:00 | 22:00\"},\"text\":\"Zara | Fashion | Siam Center | floor 1 | Latest fashion trends. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the opening hours for Zara?\",\"filters\":{\"shop_name\":\"Zara\"},\"shop_name\":\"Zara\",\"mall_name\":null,\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "row_sephora_hours",
+      "query": "What are the opening hours for Sephora?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Sephora"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Sephora",
+              "10:00",
+              "22:00"
+            ],
+            "expected_any": [
+              "Sephora",
+              "10:00",
+              "22:00",
+              "hours"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "Sephora at Siam Center is open from 10:00 to 22:00.",
+      "sources": [
+        {
+          "id": "405d2ccd-06d9-45d8-9813-d2291834aed9",
+          "score": null,
+          "metadata": {
+            "shop_name": "Sephora",
+            "mall_name": "Siam Center",
+            "category": "Beauty",
+            "floor": "G",
+            "description": "Cosmetics and beauty products.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Sephora | Beauty | Siam Center | floor G | Cosmetics and beauty products. | 10:00 | 22:00"
+          },
+          "text": "Sephora | Beauty | Siam Center | floor G | Cosmetics and beauty products. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Sephora"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the opening hours for Sephora?",
+            "filters": {
+              "shop_name": "Sephora"
+            },
+            "shop_name": "Sephora",
+            "mall_name": null,
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the opening hours for Sephora?",
+        "thread_id": "eval-row_sephora_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"Sephora at Siam Center is open from 10:00 to 22:00.\",\"thread_id\":\"eval-row_sephora_hours\",\"sources\":[{\"id\":\"405d2ccd-06d9-45d8-9813-d2291834aed9\",\"score\":null,\"metadata\":{\"shop_name\":\"Sephora\",\"mall_name\":\"Siam Center\",\"category\":\"Beauty\",\"floor\":\"G\",\"description\":\"Cosmetics and beauty products.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Sephora | Beauty | Siam Center | floor G | Cosmetics and beauty products. | 10:00 | 22:00\"},\"text\":\"Sephora | Beauty | Siam Center | floor G | Cosmetics and beauty products. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the opening hours for Sephora?\",\"filters\":{\"shop_name\":\"Sephora\"},\"shop_name\":\"Sephora\",\"mall_name\":null,\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "row_adidas_hours",
+      "query": "What are the opening hours for Adidas?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Adidas"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Adidas",
+              "09:30",
+              "21:30",
+              "hours"
+            ],
+            "expected_any": [
+              "Adidas",
+              "09:30",
+              "21:30",
+              "hours"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The opening hours for Adidas at Siam Center are from 09:30 to 21:30.",
+      "sources": [
+        {
+          "id": "a6dc46b8-12cc-4786-b8ae-2ad2570bfe46",
+          "score": null,
+          "metadata": {
+            "shop_name": "Adidas",
+            "mall_name": "Siam Center",
+            "category": "Sports",
+            "floor": "2",
+            "description": "Sports apparel and shoes.",
+            "open_time": "09:30",
+            "close_time": "21:30",
+            "open_minutes": 570,
+            "close_minutes": 1290,
+            "cross_midnight": false,
+            "text": "Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30"
+          },
+          "text": "Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30"
+        }
+      ],
+      "source_shop_names": [
+        "Adidas"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the opening hours for Adidas?",
+            "filters": {
+              "shop_name": "Adidas"
+            },
+            "shop_name": "Adidas",
+            "mall_name": null,
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the opening hours for Adidas?",
+        "thread_id": "eval-row_adidas_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The opening hours for Adidas at Siam Center are from 09:30 to 21:30.\",\"thread_id\":\"eval-row_adidas_hours\",\"sources\":[{\"id\":\"a6dc46b8-12cc-4786-b8ae-2ad2570bfe46\",\"score\":null,\"metadata\":{\"shop_name\":\"Adidas\",\"mall_name\":\"Siam Center\",\"category\":\"Sports\",\"floor\":\"2\",\"description\":\"Sports apparel and shoes.\",\"open_time\":\"09:30\",\"close_time\":\"21:30\",\"open_minutes\":570,\"close_minutes\":1290,\"cross_midnight\":false,\"text\":\"Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30\"},\"text\":\"Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the opening hours for Adidas?\",\"filters\":{\"shop_name\":\"Adidas\"},\"shop_name\":\"Adidas\",\"mall_name\":null,\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "row_lush_hours",
+      "query": "What are the opening hours for Lush?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Lush"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Lush",
+              "10:00",
+              "22:00"
+            ],
+            "expected_any": [
+              "Lush",
+              "10:00",
+              "22:00",
+              "hours"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "Lush at Siam Center is open from 10:00 to 22:00.",
+      "sources": [
+        {
+          "id": "3ba70f78-ced7-4229-bd90-f81ffc78384f",
+          "score": null,
+          "metadata": {
+            "shop_name": "Lush",
+            "mall_name": "Siam Center",
+            "category": "Beauty",
+            "floor": "1",
+            "description": "Handmade cosmetics.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Lush | Beauty | Siam Center | floor 1 | Handmade cosmetics. | 10:00 | 22:00"
+          },
+          "text": "Lush | Beauty | Siam Center | floor 1 | Handmade cosmetics. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Lush"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the opening hours for Lush?",
+            "filters": {
+              "shop_name": "Lush"
+            },
+            "shop_name": "Lush",
+            "mall_name": null,
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the opening hours for Lush?",
+        "thread_id": "eval-row_lush_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"Lush at Siam Center is open from 10:00 to 22:00.\",\"thread_id\":\"eval-row_lush_hours\",\"sources\":[{\"id\":\"3ba70f78-ced7-4229-bd90-f81ffc78384f\",\"score\":null,\"metadata\":{\"shop_name\":\"Lush\",\"mall_name\":\"Siam Center\",\"category\":\"Beauty\",\"floor\":\"1\",\"description\":\"Handmade cosmetics.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Lush | Beauty | Siam Center | floor 1 | Handmade cosmetics. | 10:00 | 22:00\"},\"text\":\"Lush | Beauty | Siam Center | floor 1 | Handmade cosmetics. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the opening hours for Lush?\",\"filters\":{\"shop_name\":\"Lush\"},\"shop_name\":\"Lush\",\"mall_name\":null,\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "row_kinokuniya_hours",
+      "query": "What are the opening hours for Kinokuniya?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Kinokuniya"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Kinokuniya",
+              "10:00",
+              "22:00",
+              "hours"
+            ],
+            "expected_any": [
+              "Kinokuniya",
+              "10:00",
+              "22:00",
+              "hours"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The opening hours for Kinokuniya at Siam Paragon are from 10:00 to 22:00.",
+      "sources": [
+        {
+          "id": "d74d3e93-79e5-4e7c-aca7-9fa997958f23",
+          "score": null,
+          "metadata": {
+            "shop_name": "Kinokuniya",
+            "mall_name": "Siam Paragon",
+            "category": "Books",
+            "floor": "3",
+            "description": "Large selection of books and magazines.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00"
+          },
+          "text": "Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Kinokuniya"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the opening hours for Kinokuniya?",
+            "filters": {
+              "shop_name": "Kinokuniya"
+            },
+            "shop_name": "Kinokuniya",
+            "mall_name": null,
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the opening hours for Kinokuniya?",
+        "thread_id": "eval-row_kinokuniya_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The opening hours for Kinokuniya at Siam Paragon are from 10:00 to 22:00.\",\"thread_id\":\"eval-row_kinokuniya_hours\",\"sources\":[{\"id\":\"d74d3e93-79e5-4e7c-aca7-9fa997958f23\",\"score\":null,\"metadata\":{\"shop_name\":\"Kinokuniya\",\"mall_name\":\"Siam Paragon\",\"category\":\"Books\",\"floor\":\"3\",\"description\":\"Large selection of books and magazines.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00\"},\"text\":\"Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the opening hours for Kinokuniya?\",\"filters\":{\"shop_name\":\"Kinokuniya\"},\"shop_name\":\"Kinokuniya\",\"mall_name\":null,\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "row_gourmet_market_hours",
+      "query": "What are the opening hours for Gourmet Market?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Gourmet Market"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Gourmet Market",
+              "09:00",
+              "22:00",
+              "hours"
+            ],
+            "expected_any": [
+              "Gourmet Market",
+              "09:00",
+              "22:00",
+              "hours"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The opening hours for Gourmet Market at Siam Paragon are from 09:00 to 22:00.",
+      "sources": [
+        {
+          "id": "294c0ff5-ec59-499b-8e61-5678c34bd735",
+          "score": null,
+          "metadata": {
+            "shop_name": "Gourmet Market",
+            "mall_name": "Siam Paragon",
+            "category": "Supermarket",
+            "floor": "G",
+            "description": "Premium groceries.",
+            "open_time": "09:00",
+            "close_time": "22:00",
+            "open_minutes": 540,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00"
+          },
+          "text": "Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Gourmet Market"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the opening hours for Gourmet Market?",
+            "filters": {
+              "category": "Supermarket",
+              "shop_name": "Gourmet Market"
+            },
+            "shop_name": "Gourmet Market",
+            "mall_name": null,
+            "category": "Supermarket",
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the opening hours for Gourmet Market?",
+        "thread_id": "eval-row_gourmet_market_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The opening hours for Gourmet Market at Siam Paragon are from 09:00 to 22:00.\",\"thread_id\":\"eval-row_gourmet_market_hours\",\"sources\":[{\"id\":\"294c0ff5-ec59-499b-8e61-5678c34bd735\",\"score\":null,\"metadata\":{\"shop_name\":\"Gourmet Market\",\"mall_name\":\"Siam Paragon\",\"category\":\"Supermarket\",\"floor\":\"G\",\"description\":\"Premium groceries.\",\"open_time\":\"09:00\",\"close_time\":\"22:00\",\"open_minutes\":540,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00\"},\"text\":\"Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the opening hours for Gourmet Market?\",\"filters\":{\"category\":\"Supermarket\",\"shop_name\":\"Gourmet Market\"},\"shop_name\":\"Gourmet Market\",\"mall_name\":null,\"category\":\"Supermarket\",\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "row_rolex_hours",
+      "query": "What are the opening hours for Rolex?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Rolex"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Rolex",
+              "11:00",
+              "20:00",
+              "hours"
+            ],
+            "expected_any": [
+              "Rolex",
+              "11:00",
+              "20:00",
+              "hours"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The opening hours for Rolex at Siam Paragon are from 11:00 to 20:00.",
+      "sources": [
+        {
+          "id": "660b2137-0702-4af6-bebd-9c75fe981355",
+          "score": null,
+          "metadata": {
+            "shop_name": "Rolex",
+            "mall_name": "Siam Paragon",
+            "category": "Jewelry",
+            "floor": "M",
+            "description": "Luxury watches.",
+            "open_time": "11:00",
+            "close_time": "20:00",
+            "open_minutes": 660,
+            "close_minutes": 1200,
+            "cross_midnight": false,
+            "text": "Rolex | Jewelry | Siam Paragon | floor M | Luxury watches. | 11:00 | 20:00"
+          },
+          "text": "Rolex | Jewelry | Siam Paragon | floor M | Luxury watches. | 11:00 | 20:00"
+        }
+      ],
+      "source_shop_names": [
+        "Rolex"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the opening hours for Rolex?",
+            "filters": {
+              "category": "Jewelry",
+              "shop_name": "Rolex"
+            },
+            "shop_name": "Rolex",
+            "mall_name": null,
+            "category": "Jewelry",
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the opening hours for Rolex?",
+        "thread_id": "eval-row_rolex_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The opening hours for Rolex at Siam Paragon are from 11:00 to 20:00.\",\"thread_id\":\"eval-row_rolex_hours\",\"sources\":[{\"id\":\"660b2137-0702-4af6-bebd-9c75fe981355\",\"score\":null,\"metadata\":{\"shop_name\":\"Rolex\",\"mall_name\":\"Siam Paragon\",\"category\":\"Jewelry\",\"floor\":\"M\",\"description\":\"Luxury watches.\",\"open_time\":\"11:00\",\"close_time\":\"20:00\",\"open_minutes\":660,\"close_minutes\":1200,\"cross_midnight\":false,\"text\":\"Rolex | Jewelry | Siam Paragon | floor M | Luxury watches. | 11:00 | 20:00\"},\"text\":\"Rolex | Jewelry | Siam Paragon | floor M | Luxury watches. | 11:00 | 20:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the opening hours for Rolex?\",\"filters\":{\"category\":\"Jewelry\",\"shop_name\":\"Rolex\"},\"shop_name\":\"Rolex\",\"mall_name\":null,\"category\":\"Jewelry\",\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "row_hm_hours",
+      "query": "What are the opening hours for H&M?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "H&M"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "H&M",
+              "10:00",
+              "22:00",
+              "hours"
+            ],
+            "expected_any": [
+              "H&M",
+              "10:00",
+              "22:00",
+              "hours"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The opening hours for H&M at Siam Paragon are from 10:00 to 22:00.",
+      "sources": [
+        {
+          "id": "0a982317-f82c-4793-9266-d6e00aa09477",
+          "score": null,
+          "metadata": {
+            "shop_name": "H&M",
+            "mall_name": "Siam Paragon",
+            "category": "Fashion",
+            "floor": "1",
+            "description": "Affordable fashion.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "H&M | Fashion | Siam Paragon | floor 1 | Affordable fashion. | 10:00 | 22:00"
+          },
+          "text": "H&M | Fashion | Siam Paragon | floor 1 | Affordable fashion. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "H&M"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "What are the opening hours for H&M?",
+            "filters": {
+              "shop_name": "H&M"
+            },
+            "shop_name": "H&M",
+            "mall_name": null,
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "What are the opening hours for H&M?",
+        "thread_id": "eval-row_hm_hours",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The opening hours for H&M at Siam Paragon are from 10:00 to 22:00.\",\"thread_id\":\"eval-row_hm_hours\",\"sources\":[{\"id\":\"0a982317-f82c-4793-9266-d6e00aa09477\",\"score\":null,\"metadata\":{\"shop_name\":\"H&M\",\"mall_name\":\"Siam Paragon\",\"category\":\"Fashion\",\"floor\":\"1\",\"description\":\"Affordable fashion.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"H&M | Fashion | Siam Paragon | floor 1 | Affordable fashion. | 10:00 | 22:00\"},\"text\":\"H&M | Fashion | Siam Paragon | floor 1 | Affordable fashion. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"What are the opening hours for H&M?\",\"filters\":{\"shop_name\":\"H&M\"},\"shop_name\":\"H&M\",\"mall_name\":null,\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "category_sports_all",
+      "query": "Which sports shops are available?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Adidas",
+              "Nike"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Nike",
+              "Adidas",
+              "sports"
+            ],
+            "expected_any": [
+              "Nike",
+              "Adidas",
+              "sports"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 2,
+            "actual": 2
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The available sports shops are:\n\n1. Adidas\n   - Mall: Siam Center\n   - Floor: 2\n   - Description: Sports apparel and shoes\n   - Hours: 09:30 - 21:30\n\n2. Nike\n   - Mall: ICONSIAM\n   - Floor: 1\n   - Description: Athletic footwear and apparel\n   - Hours: 10:00 - 22:00",
+      "sources": [
+        {
+          "id": "a6dc46b8-12cc-4786-b8ae-2ad2570bfe46",
+          "score": 0.4649835950678053,
+          "metadata": {
+            "shop_name": "Adidas",
+            "mall_name": "Siam Center",
+            "category": "Sports",
+            "floor": "2",
+            "description": "Sports apparel and shoes.",
+            "open_time": "09:30",
+            "close_time": "21:30",
+            "open_minutes": 570,
+            "close_minutes": 1290,
+            "cross_midnight": false,
+            "text": "Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30"
+          },
+          "text": "Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30"
+        },
+        {
+          "id": "743eb179-065f-4825-9716-775602114f48",
+          "score": 0.4138365911145999,
+          "metadata": {
+            "shop_name": "Nike",
+            "mall_name": "ICONSIAM",
+            "category": "Sports",
+            "floor": "1",
+            "description": "Athletic footwear and apparel.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00"
+          },
+          "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Adidas",
+        "Nike"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "answer",
+            "semantic_query": "Which sports shops are available?",
+            "filters": {
+              "category": "Sports"
+            },
+            "shop_name": null,
+            "mall_name": null,
+            "category": "Sports",
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 2
+          }
+        }
+      ],
+      "request": {
+        "query": "Which sports shops are available?",
+        "thread_id": "eval-category_sports_all",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The available sports shops are:\\n\\n1. Adidas\\n   - Mall: Siam Center\\n   - Floor: 2\\n   - Description: Sports apparel and shoes\\n   - Hours: 09:30 - 21:30\\n\\n2. Nike\\n   - Mall: ICONSIAM\\n   - Floor: 1\\n   - Description: Athletic footwear and apparel\\n   - Hours: 10:00 - 22:00\",\"thread_id\":\"eval-category_sports_all\",\"sources\":[{\"id\":\"a6dc46b8-12cc-4786-b8ae-2ad2570bfe46\",\"score\":0.4649835950678053,\"metadata\":{\"shop_name\":\"Adidas\",\"mall_name\":\"Siam Center\",\"category\":\"Sports\",\"floor\":\"2\",\"description\":\"Sports apparel and shoes.\",\"open_time\":\"09:30\",\"close_time\":\"21:30\",\"open_minutes\":570,\"close_minutes\":1290,\"cross_midnight\":false,\"text\":\"Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30\"},\"text\":\"Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30\"},{\"id\":\"743eb179-065f-4825-9716-775602114f48\",\"score\":0.4138365911145999,\"metadata\":{\"shop_name\":\"Nike\",\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\",\"floor\":\"1\",\"description\":\"Athletic footwear and apparel.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00\"},\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"answer\",\"semantic_query\":\"Which sports shops are available?\",\"filters\":{\"category\":\"Sports\"},\"shop_name\":null,\"mall_name\":null,\"category\":\"Sports\",\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":2}}]}"
+    },
+    {
+      "case_id": "mall_iconsiam_all",
+      "query": "Which shops are in Icon Siam?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Apple Store",
+              "Uniqlo",
+              "Starbucks",
+              "Nike"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Nike",
+              "Apple Store",
+              "Starbucks",
+              "Uniqlo"
+            ],
+            "expected_any": [
+              "Nike",
+              "Apple Store",
+              "Starbucks",
+              "Uniqlo",
+              "ICONSIAM"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 4,
+            "actual": 4
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The shops in Icon Siam are:\n\n1. Apple Store - Floor 2, Electronics, Premium electronics and gadgets, Open 10:00 - 22:00\n2. Uniqlo - Floor 3, Fashion, Casual wear, Open 10:00 - 22:00\n3. Starbucks - Floor G, Cafe, Coffee and pastries, Open 08:00 - 22:00\n4. Nike - Floor 1, Sports, Athletic footwear and apparel, Open 10:00 - 22:00",
+      "sources": [
+        {
+          "id": "f7fe4278-c803-4a71-9373-fd0f7a1ca6cf",
+          "score": 0.6140469615015306,
+          "metadata": {
+            "shop_name": "Apple Store",
+            "mall_name": "ICONSIAM",
+            "category": "Electronics",
+            "floor": "2",
+            "description": "Premium electronics and gadgets.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00"
+          },
+          "text": "Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00"
+        },
+        {
+          "id": "6f894028-b3fc-418c-92f7-7f66c2d511e0",
+          "score": 0.5611834493146939,
+          "metadata": {
+            "shop_name": "Uniqlo",
+            "mall_name": "ICONSIAM",
+            "category": "Fashion",
+            "floor": "3",
+            "description": "Casual wear.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Uniqlo | Fashion | ICONSIAM | floor 3 | Casual wear. | 10:00 | 22:00"
+          },
+          "text": "Uniqlo | Fashion | ICONSIAM | floor 3 | Casual wear. | 10:00 | 22:00"
+        },
+        {
+          "id": "dcfdfbcc-0c1b-4c66-ba48-db7d641e02f8",
+          "score": 0.5584147421248346,
+          "metadata": {
+            "shop_name": "Starbucks",
+            "mall_name": "ICONSIAM",
+            "category": "Cafe",
+            "floor": "G",
+            "description": "Coffee and pastries.",
+            "open_time": "08:00",
+            "close_time": "22:00",
+            "open_minutes": 480,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00"
+          },
+          "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00"
+        },
+        {
+          "id": "743eb179-065f-4825-9716-775602114f48",
+          "score": 0.5376119071358579,
+          "metadata": {
+            "shop_name": "Nike",
+            "mall_name": "ICONSIAM",
+            "category": "Sports",
+            "floor": "1",
+            "description": "Athletic footwear and apparel.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00"
+          },
+          "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Apple Store",
+        "Uniqlo",
+        "Starbucks",
+        "Nike"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "answer",
+            "semantic_query": "Which shops are in Icon Siam?",
+            "filters": {
+              "mall_name": "ICONSIAM"
+            },
+            "shop_name": null,
+            "mall_name": "ICONSIAM",
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 4
+          }
+        }
+      ],
+      "request": {
+        "query": "Which shops are in Icon Siam?",
+        "thread_id": "eval-mall_iconsiam_all",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The shops in Icon Siam are:\\n\\n1. Apple Store - Floor 2, Electronics, Premium electronics and gadgets, Open 10:00 - 22:00\\n2. Uniqlo - Floor 3, Fashion, Casual wear, Open 10:00 - 22:00\\n3. Starbucks - Floor G, Cafe, Coffee and pastries, Open 08:00 - 22:00\\n4. Nike - Floor 1, Sports, Athletic footwear and apparel, Open 10:00 - 22:00\",\"thread_id\":\"eval-mall_iconsiam_all\",\"sources\":[{\"id\":\"f7fe4278-c803-4a71-9373-fd0f7a1ca6cf\",\"score\":0.6140469615015306,\"metadata\":{\"shop_name\":\"Apple Store\",\"mall_name\":\"ICONSIAM\",\"category\":\"Electronics\",\"floor\":\"2\",\"description\":\"Premium electronics and gadgets.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00\"},\"text\":\"Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00\"},{\"id\":\"6f894028-b3fc-418c-92f7-7f66c2d511e0\",\"score\":0.5611834493146939,\"metadata\":{\"shop_name\":\"Uniqlo\",\"mall_name\":\"ICONSIAM\",\"category\":\"Fashion\",\"floor\":\"3\",\"description\":\"Casual wear.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Uniqlo | Fashion | ICONSIAM | floor 3 | Casual wear. | 10:00 | 22:00\"},\"text\":\"Uniqlo | Fashion | ICONSIAM | floor 3 | Casual wear. | 10:00 | 22:00\"},{\"id\":\"dcfdfbcc-0c1b-4c66-ba48-db7d641e02f8\",\"score\":0.5584147421248346,\"metadata\":{\"shop_name\":\"Starbucks\",\"mall_name\":\"ICONSIAM\",\"category\":\"Cafe\",\"floor\":\"G\",\"description\":\"Coffee and pastries.\",\"open_time\":\"08:00\",\"close_time\":\"22:00\",\"open_minutes\":480,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00\"},\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00\"},{\"id\":\"743eb179-065f-4825-9716-775602114f48\",\"score\":0.5376119071358579,\"metadata\":{\"shop_name\":\"Nike\",\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\",\"floor\":\"1\",\"description\":\"Athletic footwear and apparel.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00\"},\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"answer\",\"semantic_query\":\"Which shops are in Icon Siam?\",\"filters\":{\"mall_name\":\"ICONSIAM\"},\"shop_name\":null,\"mall_name\":\"ICONSIAM\",\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":4}}]}"
+    },
+    {
+      "case_id": "floor_g_all",
+      "query": "Which shops are on floor G?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Gourmet Market",
+              "Starbucks",
+              "Sephora"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Starbucks",
+              "Sephora",
+              "Gourmet Market",
+              "floor"
+            ],
+            "expected_any": [
+              "Starbucks",
+              "Sephora",
+              "Gourmet Market",
+              "floor"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 3,
+            "actual": 3
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The shops on floor G are:\n\n1. Gourmet Market at Siam Paragon - Supermarket, Premium groceries, open from 09:00 to 22:00.\n2. Starbucks at ICONSIAM - Cafe, Coffee and pastries, open from 08:00 to 22:00.\n3. Sephora at Siam Center - Beauty, Cosmetics and beauty products, open from 10:00 to 22:00.",
+      "sources": [
+        {
+          "id": "294c0ff5-ec59-499b-8e61-5678c34bd735",
+          "score": 0.5013720910071531,
+          "metadata": {
+            "shop_name": "Gourmet Market",
+            "mall_name": "Siam Paragon",
+            "category": "Supermarket",
+            "floor": "G",
+            "description": "Premium groceries.",
+            "open_time": "09:00",
+            "close_time": "22:00",
+            "open_minutes": 540,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00"
+          },
+          "text": "Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00"
+        },
+        {
+          "id": "dcfdfbcc-0c1b-4c66-ba48-db7d641e02f8",
+          "score": 0.421704888585587,
+          "metadata": {
+            "shop_name": "Starbucks",
+            "mall_name": "ICONSIAM",
+            "category": "Cafe",
+            "floor": "G",
+            "description": "Coffee and pastries.",
+            "open_time": "08:00",
+            "close_time": "22:00",
+            "open_minutes": 480,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00"
+          },
+          "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00"
+        },
+        {
+          "id": "405d2ccd-06d9-45d8-9813-d2291834aed9",
+          "score": 0.40760305232507055,
+          "metadata": {
+            "shop_name": "Sephora",
+            "mall_name": "Siam Center",
+            "category": "Beauty",
+            "floor": "G",
+            "description": "Cosmetics and beauty products.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Sephora | Beauty | Siam Center | floor G | Cosmetics and beauty products. | 10:00 | 22:00"
+          },
+          "text": "Sephora | Beauty | Siam Center | floor G | Cosmetics and beauty products. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Gourmet Market",
+        "Starbucks",
+        "Sephora"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "answer",
+            "semantic_query": "Which shops are on floor G?",
+            "filters": {
+              "floor": "G"
+            },
+            "shop_name": null,
+            "mall_name": null,
+            "category": null,
+            "floor": "G",
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 3
+          }
+        }
+      ],
+      "request": {
+        "query": "Which shops are on floor G?",
+        "thread_id": "eval-floor_g_all",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The shops on floor G are:\\n\\n1. Gourmet Market at Siam Paragon - Supermarket, Premium groceries, open from 09:00 to 22:00.\\n2. Starbucks at ICONSIAM - Cafe, Coffee and pastries, open from 08:00 to 22:00.\\n3. Sephora at Siam Center - Beauty, Cosmetics and beauty products, open from 10:00 to 22:00.\",\"thread_id\":\"eval-floor_g_all\",\"sources\":[{\"id\":\"294c0ff5-ec59-499b-8e61-5678c34bd735\",\"score\":0.5013720910071531,\"metadata\":{\"shop_name\":\"Gourmet Market\",\"mall_name\":\"Siam Paragon\",\"category\":\"Supermarket\",\"floor\":\"G\",\"description\":\"Premium groceries.\",\"open_time\":\"09:00\",\"close_time\":\"22:00\",\"open_minutes\":540,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00\"},\"text\":\"Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00\"},{\"id\":\"dcfdfbcc-0c1b-4c66-ba48-db7d641e02f8\",\"score\":0.421704888585587,\"metadata\":{\"shop_name\":\"Starbucks\",\"mall_name\":\"ICONSIAM\",\"category\":\"Cafe\",\"floor\":\"G\",\"description\":\"Coffee and pastries.\",\"open_time\":\"08:00\",\"close_time\":\"22:00\",\"open_minutes\":480,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00\"},\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00\"},{\"id\":\"405d2ccd-06d9-45d8-9813-d2291834aed9\",\"score\":0.40760305232507055,\"metadata\":{\"shop_name\":\"Sephora\",\"mall_name\":\"Siam Center\",\"category\":\"Beauty\",\"floor\":\"G\",\"description\":\"Cosmetics and beauty products.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Sephora | Beauty | Siam Center | floor G | Cosmetics and beauty products. | 10:00 | 22:00\"},\"text\":\"Sephora | Beauty | Siam Center | floor G | Cosmetics and beauty products. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"answer\",\"semantic_query\":\"Which shops are on floor G?\",\"filters\":{\"floor\":\"G\"},\"shop_name\":null,\"mall_name\":null,\"category\":null,\"floor\":\"G\",\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":3}}]}"
+    },
+    {
+      "case_id": "shop_specific_rolex_floor",
+      "query": "Which floor is Rolex on?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Rolex"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Rolex",
+              "M"
+            ],
+            "expected_any": [
+              "Rolex",
+              "M"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "Rolex is on the M floor of Siam Paragon.",
+      "sources": [
+        {
+          "id": "660b2137-0702-4af6-bebd-9c75fe981355",
+          "score": null,
+          "metadata": {
+            "shop_name": "Rolex",
+            "mall_name": "Siam Paragon",
+            "category": "Jewelry",
+            "floor": "M",
+            "description": "Luxury watches.",
+            "open_time": "11:00",
+            "close_time": "20:00",
+            "open_minutes": 660,
+            "close_minutes": 1200,
+            "cross_midnight": false,
+            "text": "Rolex | Jewelry | Siam Paragon | floor M | Luxury watches. | 11:00 | 20:00"
+          },
+          "text": "Rolex | Jewelry | Siam Paragon | floor M | Luxury watches. | 11:00 | 20:00"
+        }
+      ],
+      "source_shop_names": [
+        "Rolex"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "shop_lookup",
+            "semantic_query": "Which floor is Rolex on?",
+            "filters": {
+              "category": "Jewelry",
+              "shop_name": "Rolex"
+            },
+            "shop_name": "Rolex",
+            "mall_name": null,
+            "category": "Jewelry",
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "Which floor is Rolex on?",
+        "thread_id": "eval-shop_specific_rolex_floor",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"Rolex is on the M floor of Siam Paragon.\",\"thread_id\":\"eval-shop_specific_rolex_floor\",\"sources\":[{\"id\":\"660b2137-0702-4af6-bebd-9c75fe981355\",\"score\":null,\"metadata\":{\"shop_name\":\"Rolex\",\"mall_name\":\"Siam Paragon\",\"category\":\"Jewelry\",\"floor\":\"M\",\"description\":\"Luxury watches.\",\"open_time\":\"11:00\",\"close_time\":\"20:00\",\"open_minutes\":660,\"close_minutes\":1200,\"cross_midnight\":false,\"text\":\"Rolex | Jewelry | Siam Paragon | floor M | Luxury watches. | 11:00 | 20:00\"},\"text\":\"Rolex | Jewelry | Siam Paragon | floor M | Luxury watches. | 11:00 | 20:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"shop_lookup\",\"semantic_query\":\"Which floor is Rolex on?\",\"filters\":{\"category\":\"Jewelry\",\"shop_name\":\"Rolex\"},\"shop_name\":\"Rolex\",\"mall_name\":null,\"category\":\"Jewelry\",\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "semantic_running_shoes",
+      "query": "Where can I buy running shoes?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Adidas",
+              "Nike"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Nike",
+              "Adidas",
+              "shoes"
+            ],
+            "expected_any": [
+              "Nike",
+              "Adidas",
+              "shoes"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 2,
+            "actual": 2
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "You can buy running shoes at the following locations:\n\n1. Adidas at Siam Center, Floor 2 - Sports apparel and shoes. Open from 09:30 to 21:30.\n2. Nike at ICONSIAM, Floor 1 - Athletic footwear and apparel. Open from 10:00 to 22:00.",
+      "sources": [
+        {
+          "id": "a6dc46b8-12cc-4786-b8ae-2ad2570bfe46",
+          "score": 0.3812964720725125,
+          "metadata": {
+            "shop_name": "Adidas",
+            "mall_name": "Siam Center",
+            "category": "Sports",
+            "floor": "2",
+            "description": "Sports apparel and shoes.",
+            "open_time": "09:30",
+            "close_time": "21:30",
+            "open_minutes": 570,
+            "close_minutes": 1290,
+            "cross_midnight": false,
+            "text": "Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30"
+          },
+          "text": "Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30"
+        },
+        {
+          "id": "743eb179-065f-4825-9716-775602114f48",
+          "score": 0.35726274457229534,
+          "metadata": {
+            "shop_name": "Nike",
+            "mall_name": "ICONSIAM",
+            "category": "Sports",
+            "floor": "1",
+            "description": "Athletic footwear and apparel.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00"
+          },
+          "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Adidas",
+        "Nike"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "answer",
+            "semantic_query": "Where can I buy running shoes?",
+            "filters": {
+              "category": "Sports"
+            },
+            "shop_name": null,
+            "mall_name": null,
+            "category": "Sports",
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 2
+          }
+        }
+      ],
+      "request": {
+        "query": "Where can I buy running shoes?",
+        "thread_id": "eval-semantic_running_shoes",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"You can buy running shoes at the following locations:\\n\\n1. Adidas at Siam Center, Floor 2 - Sports apparel and shoes. Open from 09:30 to 21:30.\\n2. Nike at ICONSIAM, Floor 1 - Athletic footwear and apparel. Open from 10:00 to 22:00.\",\"thread_id\":\"eval-semantic_running_shoes\",\"sources\":[{\"id\":\"a6dc46b8-12cc-4786-b8ae-2ad2570bfe46\",\"score\":0.3812964720725125,\"metadata\":{\"shop_name\":\"Adidas\",\"mall_name\":\"Siam Center\",\"category\":\"Sports\",\"floor\":\"2\",\"description\":\"Sports apparel and shoes.\",\"open_time\":\"09:30\",\"close_time\":\"21:30\",\"open_minutes\":570,\"close_minutes\":1290,\"cross_midnight\":false,\"text\":\"Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30\"},\"text\":\"Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30\"},{\"id\":\"743eb179-065f-4825-9716-775602114f48\",\"score\":0.35726274457229534,\"metadata\":{\"shop_name\":\"Nike\",\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\",\"floor\":\"1\",\"description\":\"Athletic footwear and apparel.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00\"},\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"answer\",\"semantic_query\":\"Where can I buy running shoes?\",\"filters\":{\"category\":\"Sports\"},\"shop_name\":null,\"mall_name\":null,\"category\":\"Sports\",\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":2}}]}"
+    },
+    {
+      "case_id": "hybrid_sports_icon_siam",
+      "query": "Which sports shop is in Icon Siam?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Nike"
+            ]
+          }
+        },
+        {
+          "name": "forbidden_source_shop_names",
+          "passed": true,
+          "details": {
+            "present": [],
+            "actual": [
+              "Nike"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Nike"
+            ],
+            "expected_any": [
+              "Nike"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 1,
+            "actual": 1
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The sports shop in Icon Siam is Nike, located on the 1st floor. It offers athletic footwear and apparel and is open from 10:00 to 22:00.",
+      "sources": [
+        {
+          "id": "743eb179-065f-4825-9716-775602114f48",
+          "score": 0.6504820836369967,
+          "metadata": {
+            "shop_name": "Nike",
+            "mall_name": "ICONSIAM",
+            "category": "Sports",
+            "floor": "1",
+            "description": "Athletic footwear and apparel.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00"
+          },
+          "text": "Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Nike"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "answer",
+            "semantic_query": "Which sports shop is in Icon Siam?",
+            "filters": {
+              "mall_name": "ICONSIAM",
+              "category": "Sports"
+            },
+            "shop_name": null,
+            "mall_name": "ICONSIAM",
+            "category": "Sports",
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 1
+          }
+        }
+      ],
+      "request": {
+        "query": "Which sports shop is in Icon Siam?",
+        "thread_id": "eval-hybrid_sports_icon_siam",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The sports shop in Icon Siam is Nike, located on the 1st floor. It offers athletic footwear and apparel and is open from 10:00 to 22:00.\",\"thread_id\":\"eval-hybrid_sports_icon_siam\",\"sources\":[{\"id\":\"743eb179-065f-4825-9716-775602114f48\",\"score\":0.6504820836369967,\"metadata\":{\"shop_name\":\"Nike\",\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\",\"floor\":\"1\",\"description\":\"Athletic footwear and apparel.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00\"},\"text\":\"Nike | Sports | ICONSIAM | floor 1 | Athletic footwear and apparel. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"answer\",\"semantic_query\":\"Which sports shop is in Icon Siam?\",\"filters\":{\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\"},\"shop_name\":null,\"mall_name\":\"ICONSIAM\",\"category\":\"Sports\",\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":1}}]}"
+    },
+    {
+      "case_id": "time_after_9pm",
+      "query": "Which shops are open after 9pm?",
+      "passed": false,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": false,
+          "details": {
+            "missing": [
+              "Nike",
+              "Uniqlo",
+              "Zara",
+              "Adidas",
+              "Lush",
+              "H&M"
+            ],
+            "actual": [
+              "Gourmet Market",
+              "Starbucks",
+              "Kinokuniya",
+              "Apple Store",
+              "Sephora"
+            ]
+          }
+        },
+        {
+          "name": "forbidden_source_shop_names",
+          "passed": true,
+          "details": {
+            "present": [],
+            "actual": [
+              "Gourmet Market",
+              "Starbucks",
+              "Kinokuniya",
+              "Apple Store",
+              "Sephora"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": false,
+          "details": {
+            "matched": [],
+            "expected_any": [
+              "open",
+              "21:00",
+              "22:00",
+              "21:30"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": false,
+          "details": {
+            "expected": 11,
+            "actual": 5
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The information is unavailable in the shop data.",
+      "sources": [
+        {
+          "id": "294c0ff5-ec59-499b-8e61-5678c34bd735",
+          "score": 0.44122832193525446,
+          "metadata": {
+            "shop_name": "Gourmet Market",
+            "mall_name": "Siam Paragon",
+            "category": "Supermarket",
+            "floor": "G",
+            "description": "Premium groceries.",
+            "open_time": "09:00",
+            "close_time": "22:00",
+            "open_minutes": 540,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00"
+          },
+          "text": "Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00"
+        },
+        {
+          "id": "dcfdfbcc-0c1b-4c66-ba48-db7d641e02f8",
+          "score": 0.4206832460991357,
+          "metadata": {
+            "shop_name": "Starbucks",
+            "mall_name": "ICONSIAM",
+            "category": "Cafe",
+            "floor": "G",
+            "description": "Coffee and pastries.",
+            "open_time": "08:00",
+            "close_time": "22:00",
+            "open_minutes": 480,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00"
+          },
+          "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00"
+        },
+        {
+          "id": "d74d3e93-79e5-4e7c-aca7-9fa997958f23",
+          "score": 0.38938316580251475,
+          "metadata": {
+            "shop_name": "Kinokuniya",
+            "mall_name": "Siam Paragon",
+            "category": "Books",
+            "floor": "3",
+            "description": "Large selection of books and magazines.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00"
+          },
+          "text": "Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00"
+        },
+        {
+          "id": "f7fe4278-c803-4a71-9373-fd0f7a1ca6cf",
+          "score": 0.3765243807813498,
+          "metadata": {
+            "shop_name": "Apple Store",
+            "mall_name": "ICONSIAM",
+            "category": "Electronics",
+            "floor": "2",
+            "description": "Premium electronics and gadgets.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00"
+          },
+          "text": "Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00"
+        },
+        {
+          "id": "405d2ccd-06d9-45d8-9813-d2291834aed9",
+          "score": 0.36671677366064437,
+          "metadata": {
+            "shop_name": "Sephora",
+            "mall_name": "Siam Center",
+            "category": "Beauty",
+            "floor": "G",
+            "description": "Cosmetics and beauty products.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Sephora | Beauty | Siam Center | floor G | Cosmetics and beauty products. | 10:00 | 22:00"
+          },
+          "text": "Sephora | Beauty | Siam Center | floor G | Cosmetics and beauty products. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Gourmet Market",
+        "Starbucks",
+        "Kinokuniya",
+        "Apple Store",
+        "Sephora"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "time_answer",
+            "semantic_query": "Which shops are open after 9pm?",
+            "filters": {
+              "close_minutes": {
+                "gte": 1260
+              }
+            },
+            "shop_name": null,
+            "mall_name": null,
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": 1260,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 5
+          }
+        }
+      ],
+      "request": {
+        "query": "Which shops are open after 9pm?",
+        "thread_id": "eval-time_after_9pm",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The information is unavailable in the shop data.\",\"thread_id\":\"eval-time_after_9pm\",\"sources\":[{\"id\":\"294c0ff5-ec59-499b-8e61-5678c34bd735\",\"score\":0.44122832193525446,\"metadata\":{\"shop_name\":\"Gourmet Market\",\"mall_name\":\"Siam Paragon\",\"category\":\"Supermarket\",\"floor\":\"G\",\"description\":\"Premium groceries.\",\"open_time\":\"09:00\",\"close_time\":\"22:00\",\"open_minutes\":540,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00\"},\"text\":\"Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00\"},{\"id\":\"dcfdfbcc-0c1b-4c66-ba48-db7d641e02f8\",\"score\":0.4206832460991357,\"metadata\":{\"shop_name\":\"Starbucks\",\"mall_name\":\"ICONSIAM\",\"category\":\"Cafe\",\"floor\":\"G\",\"description\":\"Coffee and pastries.\",\"open_time\":\"08:00\",\"close_time\":\"22:00\",\"open_minutes\":480,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00\"},\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00\"},{\"id\":\"d74d3e93-79e5-4e7c-aca7-9fa997958f23\",\"score\":0.38938316580251475,\"metadata\":{\"shop_name\":\"Kinokuniya\",\"mall_name\":\"Siam Paragon\",\"category\":\"Books\",\"floor\":\"3\",\"description\":\"Large selection of books and magazines.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00\"},\"text\":\"Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00\"},{\"id\":\"f7fe4278-c803-4a71-9373-fd0f7a1ca6cf\",\"score\":0.3765243807813498,\"metadata\":{\"shop_name\":\"Apple Store\",\"mall_name\":\"ICONSIAM\",\"category\":\"Electronics\",\"floor\":\"2\",\"description\":\"Premium electronics and gadgets.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00\"},\"text\":\"Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00\"},{\"id\":\"405d2ccd-06d9-45d8-9813-d2291834aed9\",\"score\":0.36671677366064437,\"metadata\":{\"shop_name\":\"Sephora\",\"mall_name\":\"Siam Center\",\"category\":\"Beauty\",\"floor\":\"G\",\"description\":\"Cosmetics and beauty products.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Sephora | Beauty | Siam Center | floor G | Cosmetics and beauty products. | 10:00 | 22:00\"},\"text\":\"Sephora | Beauty | Siam Center | floor G | Cosmetics and beauty products. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"time_answer\",\"semantic_query\":\"Which shops are open after 9pm?\",\"filters\":{\"close_minutes\":{\"gte\":1260}},\"shop_name\":null,\"mall_name\":null,\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":1260,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":5}}]}"
+    },
+    {
+      "case_id": "time_open_at_2030",
+      "query": "Which shops are open at 20:30?",
+      "passed": false,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": false,
+          "details": {
+            "missing": [
+              "Nike",
+              "Uniqlo",
+              "Zara",
+              "Sephora",
+              "Lush",
+              "H&M"
+            ],
+            "actual": [
+              "Gourmet Market",
+              "Starbucks",
+              "Kinokuniya",
+              "Adidas",
+              "Apple Store"
+            ]
+          }
+        },
+        {
+          "name": "forbidden_source_shop_names",
+          "passed": true,
+          "details": {
+            "present": [],
+            "actual": [
+              "Gourmet Market",
+              "Starbucks",
+              "Kinokuniya",
+              "Adidas",
+              "Apple Store"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "open",
+              "20:30",
+              "22:00",
+              "21:30"
+            ],
+            "expected_any": [
+              "open",
+              "20:30",
+              "22:00",
+              "21:30"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": false,
+          "details": {
+            "expected": 11,
+            "actual": 5
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The shops open at 20:30 are:\n\n1. Gourmet Market at Siam Paragon, Supermarket, open until 22:00.\n2. Starbucks at ICONSIAM, Cafe, open until 22:00.\n3. Kinokuniya at Siam Paragon, Books, open until 22:00.\n4. Apple Store at ICONSIAM, Electronics, open until 22:00.\n5. Adidas at Siam Center, Sports, open until 21:30.",
+      "sources": [
+        {
+          "id": "294c0ff5-ec59-499b-8e61-5678c34bd735",
+          "score": 0.4443377776321361,
+          "metadata": {
+            "shop_name": "Gourmet Market",
+            "mall_name": "Siam Paragon",
+            "category": "Supermarket",
+            "floor": "G",
+            "description": "Premium groceries.",
+            "open_time": "09:00",
+            "close_time": "22:00",
+            "open_minutes": 540,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00"
+          },
+          "text": "Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00"
+        },
+        {
+          "id": "dcfdfbcc-0c1b-4c66-ba48-db7d641e02f8",
+          "score": 0.4142622797454155,
+          "metadata": {
+            "shop_name": "Starbucks",
+            "mall_name": "ICONSIAM",
+            "category": "Cafe",
+            "floor": "G",
+            "description": "Coffee and pastries.",
+            "open_time": "08:00",
+            "close_time": "22:00",
+            "open_minutes": 480,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00"
+          },
+          "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00"
+        },
+        {
+          "id": "d74d3e93-79e5-4e7c-aca7-9fa997958f23",
+          "score": 0.40497841735547235,
+          "metadata": {
+            "shop_name": "Kinokuniya",
+            "mall_name": "Siam Paragon",
+            "category": "Books",
+            "floor": "3",
+            "description": "Large selection of books and magazines.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00"
+          },
+          "text": "Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00"
+        },
+        {
+          "id": "a6dc46b8-12cc-4786-b8ae-2ad2570bfe46",
+          "score": 0.39727639952586896,
+          "metadata": {
+            "shop_name": "Adidas",
+            "mall_name": "Siam Center",
+            "category": "Sports",
+            "floor": "2",
+            "description": "Sports apparel and shoes.",
+            "open_time": "09:30",
+            "close_time": "21:30",
+            "open_minutes": 570,
+            "close_minutes": 1290,
+            "cross_midnight": false,
+            "text": "Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30"
+          },
+          "text": "Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30"
+        },
+        {
+          "id": "f7fe4278-c803-4a71-9373-fd0f7a1ca6cf",
+          "score": 0.3822774954464579,
+          "metadata": {
+            "shop_name": "Apple Store",
+            "mall_name": "ICONSIAM",
+            "category": "Electronics",
+            "floor": "2",
+            "description": "Premium electronics and gadgets.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00"
+          },
+          "text": "Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Gourmet Market",
+        "Starbucks",
+        "Kinokuniya",
+        "Adidas",
+        "Apple Store"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "time_answer",
+            "semantic_query": "Which shops are open at 20:30?",
+            "filters": {
+              "_or": [
+                {
+                  "cross_midnight": false,
+                  "open_minutes": {
+                    "lte": 1230
+                  },
+                  "close_minutes": {
+                    "gte": 1230
+                  }
+                },
+                {
+                  "cross_midnight": true,
+                  "_or": [
+                    {
+                      "open_minutes": {
+                        "lte": 1230
+                      }
+                    },
+                    {
+                      "close_minutes": {
+                        "gte": 1230
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "shop_name": null,
+            "mall_name": null,
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": 1230,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 5
+          }
+        }
+      ],
+      "request": {
+        "query": "Which shops are open at 20:30?",
+        "thread_id": "eval-time_open_at_2030",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The shops open at 20:30 are:\\n\\n1. Gourmet Market at Siam Paragon, Supermarket, open until 22:00.\\n2. Starbucks at ICONSIAM, Cafe, open until 22:00.\\n3. Kinokuniya at Siam Paragon, Books, open until 22:00.\\n4. Apple Store at ICONSIAM, Electronics, open until 22:00.\\n5. Adidas at Siam Center, Sports, open until 21:30.\",\"thread_id\":\"eval-time_open_at_2030\",\"sources\":[{\"id\":\"294c0ff5-ec59-499b-8e61-5678c34bd735\",\"score\":0.4443377776321361,\"metadata\":{\"shop_name\":\"Gourmet Market\",\"mall_name\":\"Siam Paragon\",\"category\":\"Supermarket\",\"floor\":\"G\",\"description\":\"Premium groceries.\",\"open_time\":\"09:00\",\"close_time\":\"22:00\",\"open_minutes\":540,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00\"},\"text\":\"Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00\"},{\"id\":\"dcfdfbcc-0c1b-4c66-ba48-db7d641e02f8\",\"score\":0.4142622797454155,\"metadata\":{\"shop_name\":\"Starbucks\",\"mall_name\":\"ICONSIAM\",\"category\":\"Cafe\",\"floor\":\"G\",\"description\":\"Coffee and pastries.\",\"open_time\":\"08:00\",\"close_time\":\"22:00\",\"open_minutes\":480,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00\"},\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00\"},{\"id\":\"d74d3e93-79e5-4e7c-aca7-9fa997958f23\",\"score\":0.40497841735547235,\"metadata\":{\"shop_name\":\"Kinokuniya\",\"mall_name\":\"Siam Paragon\",\"category\":\"Books\",\"floor\":\"3\",\"description\":\"Large selection of books and magazines.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00\"},\"text\":\"Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00\"},{\"id\":\"a6dc46b8-12cc-4786-b8ae-2ad2570bfe46\",\"score\":0.39727639952586896,\"metadata\":{\"shop_name\":\"Adidas\",\"mall_name\":\"Siam Center\",\"category\":\"Sports\",\"floor\":\"2\",\"description\":\"Sports apparel and shoes.\",\"open_time\":\"09:30\",\"close_time\":\"21:30\",\"open_minutes\":570,\"close_minutes\":1290,\"cross_midnight\":false,\"text\":\"Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30\"},\"text\":\"Adidas | Sports | Siam Center | floor 2 | Sports apparel and shoes. | 09:30 | 21:30\"},{\"id\":\"f7fe4278-c803-4a71-9373-fd0f7a1ca6cf\",\"score\":0.3822774954464579,\"metadata\":{\"shop_name\":\"Apple Store\",\"mall_name\":\"ICONSIAM\",\"category\":\"Electronics\",\"floor\":\"2\",\"description\":\"Premium electronics and gadgets.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00\"},\"text\":\"Apple Store | Electronics | ICONSIAM | floor 2 | Premium electronics and gadgets. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"time_answer\",\"semantic_query\":\"Which shops are open at 20:30?\",\"filters\":{\"_or\":[{\"cross_midnight\":false,\"open_minutes\":{\"lte\":1230},\"close_minutes\":{\"gte\":1230}},{\"cross_midnight\":true,\"_or\":[{\"open_minutes\":{\"lte\":1230}},{\"close_minutes\":{\"gte\":1230}}]}]},\"shop_name\":null,\"mall_name\":null,\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":1230,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":5}}]}"
+    },
+    {
+      "case_id": "time_open_before_or_at_9am",
+      "query": "Which shops open before or at 9am?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "Gourmet Market",
+              "Starbucks"
+            ]
+          }
+        },
+        {
+          "name": "response_contains_any",
+          "passed": true,
+          "details": {
+            "matched": [
+              "Starbucks",
+              "08:00"
+            ],
+            "expected_any": [
+              "Starbucks",
+              "Gourmet Market",
+              "08:00",
+              "09:00"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 2,
+            "actual": 2
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "The shops that open before or at 9am are:\n\n1. Starbucks - ICONSIAM, G, Cafe, Coffee and pastries., open_time=08:00, close_time=22:00.",
+      "sources": [
+        {
+          "id": "294c0ff5-ec59-499b-8e61-5678c34bd735",
+          "score": 0.4206524670352848,
+          "metadata": {
+            "shop_name": "Gourmet Market",
+            "mall_name": "Siam Paragon",
+            "category": "Supermarket",
+            "floor": "G",
+            "description": "Premium groceries.",
+            "open_time": "09:00",
+            "close_time": "22:00",
+            "open_minutes": 540,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00"
+          },
+          "text": "Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00"
+        },
+        {
+          "id": "dcfdfbcc-0c1b-4c66-ba48-db7d641e02f8",
+          "score": 0.41974500740810095,
+          "metadata": {
+            "shop_name": "Starbucks",
+            "mall_name": "ICONSIAM",
+            "category": "Cafe",
+            "floor": "G",
+            "description": "Coffee and pastries.",
+            "open_time": "08:00",
+            "close_time": "22:00",
+            "open_minutes": 480,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00"
+          },
+          "text": "Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "Gourmet Market",
+        "Starbucks"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "time_answer",
+            "semantic_query": "Which shops open before or at 9am?",
+            "filters": {
+              "open_minutes": {
+                "lte": 540
+              }
+            },
+            "shop_name": null,
+            "mall_name": null,
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": 540,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "retrieve",
+          "data": {
+            "source_count": 2
+          }
+        }
+      ],
+      "request": {
+        "query": "Which shops open before or at 9am?",
+        "thread_id": "eval-time_open_before_or_at_9am",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"The shops that open before or at 9am are:\\n\\n1. Starbucks - ICONSIAM, G, Cafe, Coffee and pastries., open_time=08:00, close_time=22:00.\",\"thread_id\":\"eval-time_open_before_or_at_9am\",\"sources\":[{\"id\":\"294c0ff5-ec59-499b-8e61-5678c34bd735\",\"score\":0.4206524670352848,\"metadata\":{\"shop_name\":\"Gourmet Market\",\"mall_name\":\"Siam Paragon\",\"category\":\"Supermarket\",\"floor\":\"G\",\"description\":\"Premium groceries.\",\"open_time\":\"09:00\",\"close_time\":\"22:00\",\"open_minutes\":540,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00\"},\"text\":\"Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00\"},{\"id\":\"dcfdfbcc-0c1b-4c66-ba48-db7d641e02f8\",\"score\":0.41974500740810095,\"metadata\":{\"shop_name\":\"Starbucks\",\"mall_name\":\"ICONSIAM\",\"category\":\"Cafe\",\"floor\":\"G\",\"description\":\"Coffee and pastries.\",\"open_time\":\"08:00\",\"close_time\":\"22:00\",\"open_minutes\":480,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00\"},\"text\":\"Starbucks | Cafe | ICONSIAM | floor G | Coffee and pastries. | 08:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"time_answer\",\"semantic_query\":\"Which shops open before or at 9am?\",\"filters\":{\"open_minutes\":{\"lte\":540}},\"shop_name\":null,\"mall_name\":null,\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":540,\"unavailable_reason\":null}},{\"name\":\"retrieve\",\"data\":{\"source_count\":2}}]}"
+    },
+    {
+      "case_id": "count_siam_paragon",
+      "query": "How many shops are in Siam Paragon?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "H&M",
+              "Gourmet Market",
+              "Rolex",
+              "Kinokuniya"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 4,
+            "actual": 4
+          }
+        },
+        {
+          "name": "expected_count",
+          "passed": true,
+          "details": {
+            "expected": 4,
+            "parsed": [
+              4
+            ]
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "There are 4 matching Siam Paragon shops in the available shop data.",
+      "sources": [
+        {
+          "id": "0a982317-f82c-4793-9266-d6e00aa09477",
+          "score": null,
+          "metadata": {
+            "shop_name": "H&M",
+            "mall_name": "Siam Paragon",
+            "category": "Fashion",
+            "floor": "1",
+            "description": "Affordable fashion.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "H&M | Fashion | Siam Paragon | floor 1 | Affordable fashion. | 10:00 | 22:00"
+          },
+          "text": "H&M | Fashion | Siam Paragon | floor 1 | Affordable fashion. | 10:00 | 22:00"
+        },
+        {
+          "id": "294c0ff5-ec59-499b-8e61-5678c34bd735",
+          "score": null,
+          "metadata": {
+            "shop_name": "Gourmet Market",
+            "mall_name": "Siam Paragon",
+            "category": "Supermarket",
+            "floor": "G",
+            "description": "Premium groceries.",
+            "open_time": "09:00",
+            "close_time": "22:00",
+            "open_minutes": 540,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00"
+          },
+          "text": "Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00"
+        },
+        {
+          "id": "660b2137-0702-4af6-bebd-9c75fe981355",
+          "score": null,
+          "metadata": {
+            "shop_name": "Rolex",
+            "mall_name": "Siam Paragon",
+            "category": "Jewelry",
+            "floor": "M",
+            "description": "Luxury watches.",
+            "open_time": "11:00",
+            "close_time": "20:00",
+            "open_minutes": 660,
+            "close_minutes": 1200,
+            "cross_midnight": false,
+            "text": "Rolex | Jewelry | Siam Paragon | floor M | Luxury watches. | 11:00 | 20:00"
+          },
+          "text": "Rolex | Jewelry | Siam Paragon | floor M | Luxury watches. | 11:00 | 20:00"
+        },
+        {
+          "id": "d74d3e93-79e5-4e7c-aca7-9fa997958f23",
+          "score": null,
+          "metadata": {
+            "shop_name": "Kinokuniya",
+            "mall_name": "Siam Paragon",
+            "category": "Books",
+            "floor": "3",
+            "description": "Large selection of books and magazines.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00"
+          },
+          "text": "Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "H&M",
+        "Gourmet Market",
+        "Rolex",
+        "Kinokuniya"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "count",
+            "semantic_query": "How many shops are in Siam Paragon?",
+            "filters": {
+              "mall_name": "Siam Paragon"
+            },
+            "shop_name": null,
+            "mall_name": "Siam Paragon",
+            "category": null,
+            "floor": null,
+            "is_count": true,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "count",
+          "data": {
+            "count": 4
+          }
+        }
+      ],
+      "request": {
+        "query": "How many shops are in Siam Paragon?",
+        "thread_id": "eval-count_siam_paragon",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"There are 4 matching Siam Paragon shops in the available shop data.\",\"thread_id\":\"eval-count_siam_paragon\",\"sources\":[{\"id\":\"0a982317-f82c-4793-9266-d6e00aa09477\",\"score\":null,\"metadata\":{\"shop_name\":\"H&M\",\"mall_name\":\"Siam Paragon\",\"category\":\"Fashion\",\"floor\":\"1\",\"description\":\"Affordable fashion.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"H&M | Fashion | Siam Paragon | floor 1 | Affordable fashion. | 10:00 | 22:00\"},\"text\":\"H&M | Fashion | Siam Paragon | floor 1 | Affordable fashion. | 10:00 | 22:00\"},{\"id\":\"294c0ff5-ec59-499b-8e61-5678c34bd735\",\"score\":null,\"metadata\":{\"shop_name\":\"Gourmet Market\",\"mall_name\":\"Siam Paragon\",\"category\":\"Supermarket\",\"floor\":\"G\",\"description\":\"Premium groceries.\",\"open_time\":\"09:00\",\"close_time\":\"22:00\",\"open_minutes\":540,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00\"},\"text\":\"Gourmet Market | Supermarket | Siam Paragon | floor G | Premium groceries. | 09:00 | 22:00\"},{\"id\":\"660b2137-0702-4af6-bebd-9c75fe981355\",\"score\":null,\"metadata\":{\"shop_name\":\"Rolex\",\"mall_name\":\"Siam Paragon\",\"category\":\"Jewelry\",\"floor\":\"M\",\"description\":\"Luxury watches.\",\"open_time\":\"11:00\",\"close_time\":\"20:00\",\"open_minutes\":660,\"close_minutes\":1200,\"cross_midnight\":false,\"text\":\"Rolex | Jewelry | Siam Paragon | floor M | Luxury watches. | 11:00 | 20:00\"},\"text\":\"Rolex | Jewelry | Siam Paragon | floor M | Luxury watches. | 11:00 | 20:00\"},{\"id\":\"d74d3e93-79e5-4e7c-aca7-9fa997958f23\",\"score\":null,\"metadata\":{\"shop_name\":\"Kinokuniya\",\"mall_name\":\"Siam Paragon\",\"category\":\"Books\",\"floor\":\"3\",\"description\":\"Large selection of books and magazines.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00\"},\"text\":\"Kinokuniya | Books | Siam Paragon | floor 3 | Large selection of books and magazines. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"count\",\"semantic_query\":\"How many shops are in Siam Paragon?\",\"filters\":{\"mall_name\":\"Siam Paragon\"},\"shop_name\":null,\"mall_name\":\"Siam Paragon\",\"category\":null,\"floor\":null,\"is_count\":true,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"count\",\"data\":{\"count\":4}}]}"
+    },
+    {
+      "case_id": "count_fashion_all",
+      "query": "How many fashion shops are available?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "required_source_shop_names",
+          "passed": true,
+          "details": {
+            "missing": [],
+            "actual": [
+              "H&M",
+              "Uniqlo",
+              "Zara"
+            ]
+          }
+        },
+        {
+          "name": "expected_source_count",
+          "passed": true,
+          "details": {
+            "expected": 3,
+            "actual": 3
+          }
+        },
+        {
+          "name": "expected_count",
+          "passed": true,
+          "details": {
+            "expected": 3,
+            "parsed": [
+              3
+            ]
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "There are 3 matching Fashion shops in the available shop data.",
+      "sources": [
+        {
+          "id": "0a982317-f82c-4793-9266-d6e00aa09477",
+          "score": null,
+          "metadata": {
+            "shop_name": "H&M",
+            "mall_name": "Siam Paragon",
+            "category": "Fashion",
+            "floor": "1",
+            "description": "Affordable fashion.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "H&M | Fashion | Siam Paragon | floor 1 | Affordable fashion. | 10:00 | 22:00"
+          },
+          "text": "H&M | Fashion | Siam Paragon | floor 1 | Affordable fashion. | 10:00 | 22:00"
+        },
+        {
+          "id": "6f894028-b3fc-418c-92f7-7f66c2d511e0",
+          "score": null,
+          "metadata": {
+            "shop_name": "Uniqlo",
+            "mall_name": "ICONSIAM",
+            "category": "Fashion",
+            "floor": "3",
+            "description": "Casual wear.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Uniqlo | Fashion | ICONSIAM | floor 3 | Casual wear. | 10:00 | 22:00"
+          },
+          "text": "Uniqlo | Fashion | ICONSIAM | floor 3 | Casual wear. | 10:00 | 22:00"
+        },
+        {
+          "id": "82e9769c-7865-447c-9faf-5b0fbe794490",
+          "score": null,
+          "metadata": {
+            "shop_name": "Zara",
+            "mall_name": "Siam Center",
+            "category": "Fashion",
+            "floor": "1",
+            "description": "Latest fashion trends.",
+            "open_time": "10:00",
+            "close_time": "22:00",
+            "open_minutes": 600,
+            "close_minutes": 1320,
+            "cross_midnight": false,
+            "text": "Zara | Fashion | Siam Center | floor 1 | Latest fashion trends. | 10:00 | 22:00"
+          },
+          "text": "Zara | Fashion | Siam Center | floor 1 | Latest fashion trends. | 10:00 | 22:00"
+        }
+      ],
+      "source_shop_names": [
+        "H&M",
+        "Uniqlo",
+        "Zara"
+      ],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "count",
+            "semantic_query": "How many fashion shops are available?",
+            "filters": {
+              "category": "Fashion"
+            },
+            "shop_name": null,
+            "mall_name": null,
+            "category": "Fashion",
+            "floor": null,
+            "is_count": true,
+            "time_minutes": null,
+            "unavailable_reason": null
+          }
+        },
+        {
+          "name": "count",
+          "data": {
+            "count": 3
+          }
+        }
+      ],
+      "request": {
+        "query": "How many fashion shops are available?",
+        "thread_id": "eval-count_fashion_all",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"There are 3 matching Fashion shops in the available shop data.\",\"thread_id\":\"eval-count_fashion_all\",\"sources\":[{\"id\":\"0a982317-f82c-4793-9266-d6e00aa09477\",\"score\":null,\"metadata\":{\"shop_name\":\"H&M\",\"mall_name\":\"Siam Paragon\",\"category\":\"Fashion\",\"floor\":\"1\",\"description\":\"Affordable fashion.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"H&M | Fashion | Siam Paragon | floor 1 | Affordable fashion. | 10:00 | 22:00\"},\"text\":\"H&M | Fashion | Siam Paragon | floor 1 | Affordable fashion. | 10:00 | 22:00\"},{\"id\":\"6f894028-b3fc-418c-92f7-7f66c2d511e0\",\"score\":null,\"metadata\":{\"shop_name\":\"Uniqlo\",\"mall_name\":\"ICONSIAM\",\"category\":\"Fashion\",\"floor\":\"3\",\"description\":\"Casual wear.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Uniqlo | Fashion | ICONSIAM | floor 3 | Casual wear. | 10:00 | 22:00\"},\"text\":\"Uniqlo | Fashion | ICONSIAM | floor 3 | Casual wear. | 10:00 | 22:00\"},{\"id\":\"82e9769c-7865-447c-9faf-5b0fbe794490\",\"score\":null,\"metadata\":{\"shop_name\":\"Zara\",\"mall_name\":\"Siam Center\",\"category\":\"Fashion\",\"floor\":\"1\",\"description\":\"Latest fashion trends.\",\"open_time\":\"10:00\",\"close_time\":\"22:00\",\"open_minutes\":600,\"close_minutes\":1320,\"cross_midnight\":false,\"text\":\"Zara | Fashion | Siam Center | floor 1 | Latest fashion trends. | 10:00 | 22:00\"},\"text\":\"Zara | Fashion | Siam Center | floor 1 | Latest fashion trends. | 10:00 | 22:00\"}],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"count\",\"semantic_query\":\"How many fashion shops are available?\",\"filters\":{\"category\":\"Fashion\"},\"shop_name\":null,\"mall_name\":null,\"category\":\"Fashion\",\"floor\":null,\"is_count\":true,\"time_minutes\":null,\"unavailable_reason\":null}},{\"name\":\"count\",\"data\":{\"count\":3}}]}"
+    },
+    {
+      "case_id": "no_answer_japanese_restaurant",
+      "query": "Where can I find a Japanese restaurant in Icon Siam?",
+      "passed": true,
+      "checks": [
+        {
+          "name": "expected_status",
+          "passed": true,
+          "details": {
+            "expected": 200,
+            "actual": 200
+          }
+        },
+        {
+          "name": "unavailable",
+          "passed": true,
+          "details": {
+            "matched_terms": [
+              "do not have",
+              "available shop data"
+            ],
+            "source_count": 0
+          }
+        }
+      ],
+      "response_status": 200,
+      "response": "I do not have that information in the available shop data.",
+      "sources": [],
+      "source_shop_names": [],
+      "steps": [
+        {
+          "name": "plan",
+          "data": {
+            "intent": "answer",
+            "semantic_query": "Where can I find a Japanese restaurant in Icon Siam?",
+            "filters": {
+              "mall_name": "ICONSIAM"
+            },
+            "shop_name": null,
+            "mall_name": "ICONSIAM",
+            "category": null,
+            "floor": null,
+            "is_count": false,
+            "time_minutes": null,
+            "unavailable_reason": "unsupported_category"
+          }
+        }
+      ],
+      "request": {
+        "query": "Where can I find a Japanese restaurant in Icon Siam?",
+        "thread_id": "eval-no_answer_japanese_restaurant",
+        "include_sources": true,
+        "include_steps": true
+      },
+      "raw_body": "{\"response\":\"I do not have that information in the available shop data.\",\"thread_id\":\"eval-no_answer_japanese_restaurant\",\"sources\":[],\"steps\":[{\"name\":\"plan\",\"data\":{\"intent\":\"answer\",\"semantic_query\":\"Where can I find a Japanese restaurant in Icon Siam?\",\"filters\":{\"mall_name\":\"ICONSIAM\"},\"shop_name\":null,\"mall_name\":\"ICONSIAM\",\"category\":null,\"floor\":null,\"is_count\":false,\"time_minutes\":null,\"unavailable_reason\":\"unsupported_category\"}}]}"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+case_id,passed,response_status,failed_checks,source_shop_names,response
+row_nike_hours,True,200,,Nike,The opening hours for Nike are from 10:00 to 22:00.
+row_apple_store_hours,True,200,,Apple Store,The opening hours for Apple Store are 10:00 to 22:00.
+row_starbucks_hours,True,200,,Starbucks,The opening hours for Starbucks at ICONSIAM are from 08:00 to 22:00.
+row_uniqlo_hours,True,200,,Uniqlo,The opening hours for Uniqlo are from 10:00 to 22:00.
+row_zara_hours,True,200,,Zara,"Zara is open from 10:00 to 22:00 at Siam Center, on the 1st floor."
+row_sephora_hours,True,200,,Sephora,Sephora at Siam Center is open from 10:00 to 22:00.
+row_adidas_hours,True,200,,Adidas,The opening hours for Adidas are 09:30 to 21:30.
+row_lush_hours,True,200,,Lush,"Lush is open from 10:00 to 22:00 at Siam Center, on the 1st floor."
+row_kinokuniya_hours,True,200,,Kinokuniya,The opening hours for Kinokuniya are from 10:00 to 22:00.
+row_gourmet_market_hours,True,200,,Gourmet Market,The opening hours for Gourmet Market are from 09:00 to 22:00.
+row_rolex_hours,True,200,,Rolex,Rolex is open from 11:00 to 20:00.
+row_hm_hours,True,200,,H&M,H&M at Siam Paragon is open from 10:00 to 22:00.
+category_sports_all,True,200,,Nike|Adidas,"Matching shops in the available shop data:
+- Nike — ICONSIAM, floor 1, Sports, open 10:00-22:00
+- Adidas — Siam Center, floor 2, Sports, open 09:30-21:30"
+mall_iconsiam_all,True,200,,Starbucks|Uniqlo|Nike|Apple Store,"Matching shops in the available shop data:
+- Starbucks — ICONSIAM, floor G, Cafe, open 08:00-22:00
+- Uniqlo — ICONSIAM, floor 3, Fashion, open 10:00-22:00
+- Nike — ICONSIAM, floor 1, Sports, open 10:00-22:00
+- Apple Store — ICONSIAM, floor 2, Electronics, open 10:00-22:00"
+floor_g_all,True,200,,Starbucks|Sephora|Gourmet Market,"Matching shops in the available shop data:
+- Starbucks — ICONSIAM, floor G, Cafe, open 08:00-22:00
+- Sephora — Siam Center, floor G, Beauty, open 10:00-22:00
+- Gourmet Market — Siam Paragon, floor G, Supermarket, open 09:00-22:00"
+shop_specific_rolex_floor,True,200,,Rolex,Rolex is on floor M.
+semantic_running_shoes,True,200,,Nike|Adidas,"You can buy running shoes at the following shops:
+
+1. Nike - ICONSIAM, Floor 1, Sports, Athletic footwear and apparel, Open 10:00 - 22:00
+2. Adidas - Siam Center, Floor 2, Sports, Sports apparel and shoes, Open 09:30 - 21:30"
+hybrid_sports_icon_siam,True,200,,Nike,The sports shop in Icon Siam is Nike.
+time_after_9pm,True,200,,Gourmet Market|Starbucks|Kinokuniya|Apple Store|Sephora|Adidas|Zara|H&M|Uniqlo|Lush|Nike,"Matching shops in the available shop data:
+- Gourmet Market — Siam Paragon, floor G, Supermarket, open 09:00-22:00
+- Starbucks — ICONSIAM, floor G, Cafe, open 08:00-22:00
+- Kinokuniya — Siam Paragon, floor 3, Books, open 10:00-22:00
+- Apple Store — ICONSIAM, floor 2, Electronics, open 10:00-22:00
+- Sephora — Siam Center, floor G, Beauty, open 10:00-22:00
+- Adidas — Siam Center, floor 2, Sports, open 09:30-21:30
+- Zara — Siam Center, floor 1, Fashion, open 10:00-22:00
+- H&M — Siam Paragon, floor 1, Fashion, open 10:00-22:00
+- Uniqlo — ICONSIAM, floor 3, Fashion, open 10:00-22:00
+- Lush — Siam Center, floor 1, Beauty, open 10:00-22:00
+- Nike — ICONSIAM, floor 1, Sports, open 10:00-22:00"
+time_open_at_2030,True,200,,Gourmet Market|Starbucks|Kinokuniya|Adidas|Apple Store|Uniqlo|H&M|Zara|Sephora|Nike|Lush,"Matching shops in the available shop data:
+- Gourmet Market — Siam Paragon, floor G, Supermarket, open 09:00-22:00
+- Starbucks — ICONSIAM, floor G, Cafe, open 08:00-22:00
+- Kinokuniya — Siam Paragon, floor 3, Books, open 10:00-22:00
+- Adidas — Siam Center, floor 2, Sports, open 09:30-21:30
+- Apple Store — ICONSIAM, floor 2, Electronics, open 10:00-22:00
+- Uniqlo — ICONSIAM, floor 3, Fashion, open 10:00-22:00
+- H&M — Siam Paragon, floor 1, Fashion, open 10:00-22:00
+- Zara — Siam Center, floor 1, Fashion, open 10:00-22:00
+- Sephora — Siam Center, floor G, Beauty, open 10:00-22:00
+- Nike — ICONSIAM, floor 1, Sports, open 10:00-22:00
+- Lush — Siam Center, floor 1, Beauty, open 10:00-22:00"
+time_open_before_or_at_9am,True,200,,Gourmet Market|Starbucks,"Matching shops in the available shop data:
+- Gourmet Market — Siam Paragon, floor G, Supermarket, open 09:00-22:00
+- Starbucks — ICONSIAM, floor G, Cafe, open 08:00-22:00"
+count_siam_paragon,True,200,,H&M|Kinokuniya|Rolex|Gourmet Market,There are 4 matching Siam Paragon shops in the available shop data.
+count_fashion_all,True,200,,Uniqlo|H&M|Zara,There are 3 matching Fashion shops in the available shop data.
+no_answer_japanese_restaurant,True,200,,,I do not have that information in the available shop data.

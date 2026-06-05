@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-label="POST chat code flow">
+  <rect width="900" height="260" fill="#f8fafc"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#cbd5e1;stroke-width:2;rx:12}
+      .title{font:700 15px system-ui, -apple-system, Segoe UI, sans-serif;fill:#0f172a}
+      .sub{font:12px system-ui, -apple-system, Segoe UI, sans-serif;fill:#475569}
+      .line{stroke:#334155;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="32" y="36" class="title">POST /chat Code Flow</text>
+  <rect x="32" y="82" width="120" height="70" class="box"/>
+  <text x="58" y="112" class="title">Route</text>
+  <text x="50" y="133" class="sub">chat()</text>
+  <line x1="152" y1="117" x2="198" y2="117" class="line"/>
+  <rect x="204" y="82" width="125" height="70" class="box"/>
+  <text x="238" y="112" class="title">Usecase</text>
+  <text x="225" y="133" class="sub">ChatbotService</text>
+  <line x1="329" y1="117" x2="375" y2="117" class="line"/>
+  <rect x="381" y="82" width="135" height="70" class="box"/>
+  <text x="414" y="112" class="title">Repository</text>
+  <text x="408" y="133" class="sub">invoke workflow</text>
+  <line x1="516" y1="117" x2="562" y2="117" class="line"/>
+  <rect x="568" y="82" width="125" height="70" class="box"/>
+  <text x="596" y="112" class="title">Workflow</text>
+  <text x="594" y="133" class="sub">request state</text>
+  <line x1="693" y1="117" x2="739" y2="117" class="line"/>
+  <rect x="745" y="82" width="120" height="70" class="box"/>
+  <text x="783" y="112" class="title">Agent</text>
+  <text x="773" y="133" class="sub">tools + LLM</text>
+  <path d="M805 154 C805 212 95 212 95 154" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="315" y="226" class="sub">Returns response, optional sources, and optional execution steps.</text>
+</svg>

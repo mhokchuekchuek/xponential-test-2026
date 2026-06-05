@@ -2,185 +2,281 @@
 
 Design home for `src/ingestor`. Sourced from business requirement (ClickUp
 `86exuhyar`, `86exujxe1`) and code-style reference `mlp-intrusion-backend`.
-See `data-shape.md` for the concrete input and `business-requirement.md` for scope.
+See `data-shape.md` for the concrete input, `business-requirement.md` for scope,
+and `pipelines/index.md` for stage-level business requirements.
 
 ## Goal
 
 Turn `shops.csv` into a clean, queryable vector index through an ordered,
-config-driven pipeline so the RAG chatbot can retrieve grounded shop records.
+config-driven pipeline so the RAG chatbot can retrieve grounded shop records without losing source rows during validation.
 
-## Code-style reference
+## Architecture Summary
 
-Architecture is adapted from `~/workspace/aiops/mlp-intrusion-backend`
-(commit `04ac5ad`, branch main). That repo's core selector is the same
-`BaseToolSelector` pattern this repo already adopted in `src/libs/base/selector.py`.
+The ingestion layer follows Clean Architecture:
 
-Reused patterns:
+| Layer | Repo area | Responsibility |
+|---|---|---|
+| Outer orchestration shell | `scripts/ingest.py`, `src/ingestor/main.py`, `src/ingestor/pipeline/` | load config, build modules/stages, sequence stages |
+| Stage orchestration | `src/ingestor/stages/*` | validate one step's inputs, loop configured fields where needed, transform `ctx`, return continue/stop |
+| Ingestion-specific modules | `src/ingestor/modules/**` | typed validators, typed normalizers, and other domain-specific ingestion logic selected from schema logical types |
+| Reusable adapters | `src/libs/**` | provide config, logging, dataloading, LLM, and vector-store capabilities behind interfaces |
 
-- composition root (`main.py`) builds instances via selectors, injects them, runs.
-- `Pipeline` orchestrator chains stages **in the order declared in yaml**, skipping
-  `enabled: false`.
-- `BaseStage` with `process(ctx) -> bool`; a `ctx` dict flows through stages; a stage
-  returns `False` to short-circuit.
-- define-once / reference-by-name: dependencies declared once in `module_config.yaml`,
-  stages reference them by name in `pipeline.yaml`.
-
-Adapted out (not copied):
-
-- OpenTelemetry tracing / spans and per-stage logger adapters (we removed observability
-  scope; use `src/libs/logger`).
-- streaming/websocket loop → this is a **batch** run; `ctx` carries a pandas DataFrame,
-  not a per-frame payload.
-- `libs/` is reused only for generic capability (LLM embed, vector store, configs,
-  logger). All ingestion-specific code lives in `src/ingestor`.
-
-## Layout
+Runtime flow:
 
 ```text
-src/ingestor/
-  main.py              # composition root: build stages via selector -> Pipeline -> run(ctx)
-  config/
-    manage.py          # ConfigManager (reuse src/libs/configs + env_interp)
-    pipeline.yaml      # stages list + order + enabled + args (schema_ref)
-    module_config.yaml # writer deps (embedding, vector_store) + schemas
-  pipeline/
-    main.py            # Pipeline orchestrator
-  stages/
-    base.py            # BaseStage(ABC): name + process(ctx) -> bool
-    selector.py        # StageSelector (flat _PROVIDERS)
-    loader/
-    validator/
-    normalizer/
-    feature_builder/
-    writer/
-scripts/ingest.py      # thin entry -> ingestor.main
+loader -> validator -> normalizer -> feature_builder -> writer
 ```
 
-There is no central `types.py` and no `entities.py`: the column→type **schema lives in
-yaml** (single source of truth), and each stage performs its own input IO check and owns
-its own per-type behavior.
-
-## Pipeline flow
-
-```mermaid
-flowchart TD
-  cfg[config yaml + @env] --> entry[ingestor/main.py]
-  entry -->|build via selectors| reg[stages + libs llm/vector]
-  entry --> pipe[Pipeline orchestrator]
-  pipe --> run[run ctx in yaml order]
-  run --> s1[loader] --> s2[validator] --> s3[normalizer] --> s4[feature_builder] --> s5[writer]
-  s5 --> db[(vector upsert)]
-```
+`validator` and `normalizer` must not run in parallel for the same batch. The normalizer depends on correction maps produced by validator.
 
 ## Stage IO contract (ctx)
 
-Each stage checks its own required inputs at the start of `process(ctx)`; if a required
-input is missing it logs and returns `False` (short-circuit).
-
 | Stage | Input check | Writes to ctx |
 |-------|-------------|---------------|
-| loader | configured path is readable | `ctx["df"]` (raw DataFrame) |
-| validator | `df` present; columns match schema | `ctx["df"]` (clean), `ctx["rejected"]` |
-| normalizer | `df` present | `ctx["df"]` (normalized) |
-| feature_builder | embed/metadata columns present | `ctx["documents"]` (id + text + metadata) |
+| loader | loader stage provider/path are configured; selected provider can read its source | `ctx["df"]` raw DataFrame |
+| validator | `df` present; columns match schema; reference provider resolved | preserves `ctx["df"]`; writes `ctx["validation_report"]`, `ctx["validation_warnings"]`, `ctx["corrections"]` |
+| normalizer | `df` and `corrections` present | `ctx["df"]` normalized DataFrame with same row count; `ctx["normalization_report"]`, `ctx["normalization_warnings"]`, and raw/trace metadata preserved |
+| feature_builder | configured id/text/metadata columns present | `ctx["documents"]` id + text + metadata + validation trace |
 | writer | `documents` present | vector upsert; `ctx["written"]` count |
+
+## Reference/correction contract
+
+Validator checks raw values against configured/reference values when available. For mall
+values, the MVP can use a Qdrant-backed reference lookup against existing `mall_name`
+payload values in the same `shops` collection used by writer. Docker/local init may
+create and seed that collection before ingestion, but the validator must still support an
+empty-reference fallback.
+
+If no existing mapping is found for a mall group, the mall validator uses the first
+corrected/canonical version observed in the current batch as the canonical value for that
+run. Wrong or variant raw values are emitted as correction mappings for the normalizer.
+Reference data must be loaded once per run, not once per row.
+
+Example correction output:
+
+```python
+ctx["corrections"] = {
+    "mall_name": {
+        "Icon Siam": "ICONSIAM",
+        "icon-siam": "ICONSIAM",
+        "Siam-Center": "Siam Center",
+    }
+}
+```
+
+Validator never removes a row. Unknown mall values and blank values are validation
+issues/warnings, not row drops.
 
 ## Type registry (schema-driven)
 
-`schemas.shop` in yaml maps each column to a type. Validator and normalizer each hold
-their own `{type: fn}` map — they do not share a module.
+`schemas.shop` in yaml maps each column to a logical type. The validator stage loops over
+`schemas.<name>.fields`, selects a typed validator module from that field's `type`, and
+merges each validator result into `ctx["validation_report"]`,
+`ctx["validation_warnings"]`, and `ctx["corrections"]`. Validator modules live under
+`src/ingestor/modules/validators/**`, not `src/libs`, because they are
+ingestion/domain-specific.
 
-| type | validate | normalize |
-|------|----------|-----------|
-| `text` | required → non-blank | strip |
-| `category` | text | strip |
-| `mall` | in alias map (else warn + keep) | → canonical: `ICONSIAM` / `Siam Center` / `Siam Paragon` |
-| `time` | matches a known pattern | → `HH:MM` 24h; unparseable → null + log |
-| `floor` | in {numeric, `G`, `M`} | keep label as-is |
+Validator and normalizer each own their own `{type: behavior}` map. Normalizer modules
+live under `src/ingestor/modules/normalizers/**`; the normalizer stage loops through the
+same schema fields and applies deterministic type-specific normalization without
+dropping rows.
 
-Normalization tables (mall aliases, time formats) are specified in `data-shape.md`.
+| type | validate/reference-check | normalize |
+|------|--------------------------|-----------|
+| `text` | report blank required values; do not drop row | strip |
+| `category` | report only if configured | strip |
+| `mall` | check reference DB/Qdrant values first; if none, use the first corrected/canonical batch value; produce correction map | apply correction; fallback to cleaned raw value |
+| `time` | optionally report unparseable raw values | parse to `HH:MM`; unparseable optional value -> null + warning |
+| `floor` | report unsupported labels only if configured | keep label as-is |
 
 ## Config schema
 
+Keep ingestion config small for the MVP. Use only two primary YAML files:
+
+```text
+config/pipeline.yaml       # readable workflow/order + named refs
+config/module_config.yaml  # providers + schema + document/vector output shape
+```
+
+Do not create separate validation/normalization/reference policy files for the MVP.
+Validator and normalizer behavior is automatic from schema logical types; field-level
+`reference_provider` and `correction_strategy` settings are not required.
+
+### `pipeline.yaml`
+
 ```yaml
-# pipeline.yaml — Pipeline runs stages in this order, skipping enabled: false
 pipeline:
   stages:
     - name: loader
       enabled: true
-      args: { provider: csv, path: "@env SHOPS_CSV|data/shops.csv" }
+      args:
+        provider: csv
+        path: "@env SHOPS_CSV|data/shops.csv"
+
     - name: validator
       enabled: true
-      args: { schema_ref: shop, required: [shop_name, mall_name], bad_record: drop_and_log }
+      args:
+        schema_ref: shop
+        modules: [mall_reference]
+
     - name: normalizer
       enabled: true
-      args: { schema_ref: shop }
+      args:
+        schema_ref: shop
+
     - name: feature_builder
       enabled: true
       args:
-        id_from: [mall_name, shop_name]
-        metadata: [mall_name, shop_name, category, floor, open_time, close_time, description]
-        embed_text:
-          mixed_cols: [shop_name, category, mall_name, floor, description, open_time, close_time]
-          separator: " | "
+        document_ref: shop_document
+
     - name: writer
       enabled: true
-      args: { modules: [embedding, vector_store] }
+      args:
+        modules: [embedding, vector_store]
+        payload_index_ref: shop_payload_indexes
+```
 
-# module_config.yaml — define-once, reference-by-name
+### `module_config.yaml`
+
+```yaml
 modules:
+  mall_reference:
+    provider: qdrant
+    args:
+      host: "@env QDRANT_HOST|localhost"
+      port: "@env QDRANT_PORT|6333"
+      collection_name: "@env QDRANT_COLLECTION|shops"
+      vector_size: 1536
+      distance: Cosine
+      create_collection: false
+      location: "@env QDRANT_LOCATION|"
+
   embedding:
     provider: litellm
     args:
       proxy_url: "@env LITELLM_PROXY_URL|http://localhost:4000"
-      embedding_model: text-embedding-3-small
+      api_key: "@env LITELLM_API_KEY|dummy"
+      embedding_model: "@env EMBEDDING_MODEL|text-embedding-3-small"
+
   vector_store:
     provider: qdrant
-    args: { collection_name: shops, vector_size: 1536 }
+    args:
+      host: "@env QDRANT_HOST|localhost"
+      port: "@env QDRANT_PORT|6333"
+      collection_name: "@env QDRANT_COLLECTION|shops"
+      vector_size: 1536
+      distance: Cosine
+      create_collection: true
+      location: "@env QDRANT_LOCATION|"
 
 schemas:
   shop:
-    mall_name: mall
-    shop_name: text
-    category: category
-    floor: floor
-    description: text
-    open_time: time
-    close_time: time
+    fields:
+      mall_name:
+        type: mall
+        required: true
+
+      shop_name:
+        type: text
+        required: true
+
+      category:
+        type: text
+
+      floor:
+        type: floor
+
+      description:
+        type: text
+
+      open_time:
+        type: time
+
+      close_time:
+        type: time
+
+documents:
+  shop_document:
+    id_from: [mall_name, shop_name]
+    fallback_id_from: [_source_row_number]
+
+    metadata:
+      - mall_name
+      - shop_name
+      - category
+      - floor
+      - description
+      - open_time
+      - close_time
+      - validation_status
+      - validation_warnings
+
+    # Feature builder automatically adds open_minutes/close_minutes from normalized
+    # open_time/close_time so Qdrant can do numeric range filters.
+    include_time_minutes: true
+    include_cross_midnight: true
+
+    embed_text:
+      fields: [shop_name, category, mall_name, floor, description, open_time, close_time]
+      separator: " | "
+
+payload_indexes:
+  shop_payload_indexes:
+    mall_name: keyword
+    shop_name: keyword
+    category: keyword
+    floor: keyword
+    open_minutes: integer
+    close_minutes: integer
+    cross_midnight: bool
 ```
 
-`@env VAR|default` is resolved by `src/libs/configs/env_interp.py` before use.
+### Automatic behavior from schema types
 
-## LLM / embedding + deployment
+- `type: mall` — validator checks existing reference values first, falls back to the first corrected/canonical batch value when no reference mapping exists, writes correction mappings, and normalizer applies them.
+- `type: text` — validator reports required blanks if `required: true`; normalizer trims.
+- `type: floor` — normalizer trims and preserves labels such as `G` / `M`.
+- `type: time` — normalizer parses to `HH:MM`; feature builder can derive `<prefix>_minutes` for range filters when `include_time_minutes: true`, and `cross_midnight` when `include_cross_midnight: true`.
 
-- Embeddings go through the **litellm** provider (`src/libs/llm/client/litellm`), the
-  OpenAI SDK pointed at a litellm proxy `base_url`. The API key lives at the proxy.
-- Deliverable `docker-compose` runs the litellm proxy + Qdrant alongside the app
-  (erp-multi-agent pattern). Local vs Docker is switched by env host values, not by code.
+### Normalizer flow
 
-## Testing approach
+```text
+ctx["df"] + ctx["corrections"] + schema_ref
+  -> keep raw/pre-normalized values for traceability
+  -> for each schema field:
+       field.type -> NormalizerSelector -> typed normalizer module
+       module normalizes values and returns warnings/trace metadata
+  -> update ctx["df"] with normalized values
+  -> write ctx["normalization_report"] and ctx["normalization_warnings"]
+  -> preserve row count
+```
 
-- **Integration-first, no separate unit layer, no service mocks.** The real pipeline runs
-  end-to-end against Qdrant in-process `:memory:` mode and a deterministic fake embedder
-  (no proxy/network/key in the default test run).
-- **Exception:** mall-name and time normalization are pure functions and are tested
-  directly (input → expected) because they are the graded core.
-- A live smoke test (real proxy + Qdrant container) is optional and opt-in, excluded from
-  the default `unittest discover` run. See `rules/testing/data-ingestion/index.md`.
+For `mall`, normalizer applies `ctx["corrections"]["mall_name"]` exactly as produced by
+validator. If a raw mall value has no correction, it keeps a cleaned raw fallback and
+preserves the warning/trace. For `time`, normalizer parses only known formats from
+`data-shape.md`; unparseable optional values become null.
 
-## Behavioral decisions (map to rules task 86exujxe1)
+`open_minutes` / `close_minutes` are not input fields and not a separate stage. They are derived metadata for queries like “shops open after 21:00”. Example: `21:30 -> 1290`.
+
+Tests must include an overnight fixture such as `Night Market` (`22:00-02:00`) even though
+the provided 12-row CSV has no overnight hours. Feature builder should derive
+`open_minutes=1320`, `close_minutes=120`, and `cross_midnight=true`; Qdrant client or
+retrieval-layer tests should cover the required OR/`should` filter shape for "open at X"
+queries across midnight.
+
+## Behavioral decisions
 
 | Concern | Decision |
 |---------|----------|
-| Input contract | CSV with the 7 known columns; missing column → validator fails fast |
-| Validation | `shop_name` + `mall_name` required; blank → reject row |
-| Idempotency | stable id from `(canonical_mall, shop_name)`; rerun = full upsert, same index |
-| Duplicate handling | same id → upsert (no duplicate points) |
-| Partial failures | one bad row does not abort the batch; collect into `ctx["rejected"]` |
-| Bad-record behavior | drop + log (`bad_record: drop_and_log`); never embed null required fields |
+| Stage order | `loader -> validator -> normalizer -> feature_builder -> writer` |
+| Validator row policy | non-destructive; no row-level reject/drop |
+| Corrections | validator produces `{raw: canonical}` maps for normalizer |
+| Unknown mall values | warning/report only; normalizer applies fallback |
+| Idempotency | stable deterministic ids; fallback id strategy must also be deterministic |
+| Data preservation | validation issues travel as metadata/reporting rather than causing data loss |
 
-## Out of scope (this design)
+## Out of scope
 
-- Retrieval, LLM generation, REST API, UI (separate requirement areas).
-- pandas dependency, base-class scaffolding, provider implementations, tests
-  (next implementation round).
+- Retrieval, LLM generation, REST API, UI.
+- Live database reference provider unless specifically selected in implementation.
+- Row-level data deletion inside validator.

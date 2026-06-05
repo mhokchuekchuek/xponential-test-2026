@@ -1,0 +1,82 @@
+modules:
+  embedding:
+    provider: litellm
+    args:
+      proxy_url: "@env LITELLM_PROXY_URL|http://localhost:4000"
+      api_key: "@env LITELLM_API_KEY|dummy"
+      embedding_model: text-embedding-3-small
+
+  mall_reference:
+    provider: qdrant
+    args:
+      host: "@env QDRANT_HOST|localhost"
+      port: "@env QDRANT_PORT|6333"
+      collection_name: "@env QDRANT_COLLECTION|shops"
+      vector_size: 1536
+      distance: Cosine
+      create_collection: false
+      location: "@env QDRANT_LOCATION|"
+
+  vector_store:
+    provider: qdrant
+    args:
+      host: "@env QDRANT_HOST|localhost"
+      port: "@env QDRANT_PORT|6333"
+      collection_name: "@env QDRANT_COLLECTION|shops"
+      vector_size: 1536
+      distance: Cosine
+      create_collection: true
+      location: "@env QDRANT_LOCATION|"
+
+schemas:
+  shop:
+    fields:
+      mall_name:
+        type: mall
+        required: true
+      shop_name:
+        type: text
+        required: true
+      category:
+        type: text
+      floor:
+        type: floor
+      description:
+        type: text
+      open_time:
+        type: time
+      close_time:
+        type: time
+
+documents:
+  shop_document:
+    id_from: [mall_name, shop_name]
+    fallback_id_from: [_source_row_number]
+
+    metadata:
+      - mall_name
+      - shop_name
+      - category
+      - floor
+      - description
+      - open_time
+      - close_time
+      - validation_status
+      - validation_warnings
+
+    include_time_minutes: true
+    include_cross_midnight: true
+
+    embed_text:
+      fields: [shop_name, category, mall_name, floor, description, open_time, close_time]
+      separator: " | "
+
+payload_indexes:
+  shop_payload_indexes:
+    mall_name: keyword
+    shop_name: keyword
+    category: keyword
+    floor: keyword
+    open_minutes: integer
+    close_minutes: integer
+    cross_midnight: bool

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" role="img" aria-label="Evaluation flow">
+  <rect width="900" height="250" fill="#f8fafc"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#cbd5e1;stroke-width:2;rx:12}
+      .title{font:700 16px system-ui, -apple-system, Segoe UI, sans-serif;fill:#0f172a}
+      .sub{font:12px system-ui, -apple-system, Segoe UI, sans-serif;fill:#475569}
+      .line{stroke:#334155;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="32" y="36" class="title">Mall Chatbot Evaluation</text>
+  <rect x="48" y="88" width="140" height="70" class="box"/>
+  <text x="78" y="117" class="title">cases.yaml</text>
+  <text x="75" y="138" class="sub">fixtures + checks</text>
+  <line x1="188" y1="123" x2="246" y2="123" class="line"/>
+  <rect x="252" y="88" width="130" height="70" class="box"/>
+  <text x="286" y="117" class="title">Loader</text>
+  <text x="277" y="138" class="sub">parse dataset</text>
+  <line x1="382" y1="123" x2="440" y2="123" class="line"/>
+  <rect x="446" y="88" width="150" height="70" class="box"/>
+  <text x="478" y="117" class="title">Repository</text>
+  <text x="470" y="138" class="sub">API or in-process</text>
+  <line x1="596" y1="123" x2="654" y2="123" class="line"/>
+  <rect x="660" y="88" width="170" height="70" class="box"/>
+  <text x="690" y="117" class="title">Results</text>
+  <text x="688" y="138" class="sub">JSON + summary CSV</text>
+</svg>

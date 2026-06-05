@@ -2,17 +2,8 @@
 
 ## Business Requirement
 
-Reuse the `erp-multi-agent` libs-layer pattern to build shared infrastructure code for `xponential-test-2026` while avoiding ERP-specific logic and unnecessary providers.
-
-## Source Basis
-
-Use existing Knowledge Layer first:
-
-- `erp-multi-agent-extension-conventions`
-- `erp-multi-agent-runtime-layering`
-- `erp-multi-agent-validation-gap`
-
-Only reread upstream source when those records are stale or insufficient for the target implementation.
+Build shared infrastructure code for `xponential-test-2026` while keeping it provider-neutral,
+business-agnostic, and limited to capabilities the project actually needs.
 
 ## Required Structure
 
@@ -53,7 +44,7 @@ src/libs/
 
 - Change all `libs.*` imports to `src.libs.*`.
 - Change all `from libs.logger.logger` to `from src.libs.logger.logger`.
-- Do not import ERP-specific modules, LangGraph checkpointer wiring, or Streamlit UI code.
+- Do not import unrelated business modules, workflow wiring, or UI code into `src/libs/`.
 - Provider implementations that require external packages (redis, qdrant-client, openai, langchain-openai, dynaconf) must fail gracefully with ImportError hints if the package is missing.
 - Keep base abstractions pure ABC — no vendor imports in base.py.
 - Selector `_PROVIDERS` paths must use `src.libs.*` package format.
@@ -66,4 +57,4 @@ Start with:
 2. Logger helper.
 3. One concrete capability only after its business need is clear.
 
-Do not copy all `erp-multi-agent` libs at once.
+Do not add capabilities before this repo has a clear need for them.

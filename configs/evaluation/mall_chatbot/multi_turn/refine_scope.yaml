@@ -1,0 +1,80 @@
+name: refine_scope
+description: >
+  Multi-turn conversations where a follow-up turn refers back to the previous
+  turn's result ("those", "them", "of these"). Every turn shares the case
+  thread_id, so the chatbot must inherit the prior turn's resolved scope
+  (mall / category / floor) to answer correctly.
+
+cases:
+  - id: iconsiam_then_open_after_9pm
+    thread_id: mt-iconsiam-open
+    turns:
+      - query: Which shops are in Icon Siam?
+        expectations:
+          expected_status: 200
+          required_source_shop_names: [Nike, Apple Store, Starbucks, Uniqlo]
+          expected_source_count: 4
+          response_contains_all: [Nike, Apple Store, Starbucks, Uniqlo]
+      # Anaphoric: "those" = the ICONSIAM shops from turn 1. All four close 22:00,
+      # so the scoped time filter must still return exactly those four.
+      - query: Which of those are open after 9pm?
+        expectations:
+          expected_status: 200
+          required_source_shop_names: [Nike, Apple Store, Starbucks, Uniqlo]
+          forbidden_source_shop_names: [Zara, Rolex, H&M]
+          expected_source_count: 4
+          response_contains_all: [Nike, Apple Store, Starbucks, Uniqlo]
+
+  - id: sports_then_iconsiam
+    thread_id: mt-sports-iconsiam
+    turns:
+      - query: Which sports shops are available?
+        expectations:
+          expected_status: 200
+          required_source_shop_names: [Nike, Adidas]
+          expected_source_count: 2
+          response_contains_all: [Nike, Adidas]
+      # Anaphoric: "of those" = the sports shops; narrowing to ICONSIAM keeps Nike
+      # only (Adidas is in Siam Center).
+      - query: Which of those are in Icon Siam?
+        expectations:
+          expected_status: 200
+          required_source_shop_names: [Nike]
+          forbidden_source_shop_names: [Adidas]
+          expected_source_count: 1
+          response_contains_any: [Nike]
+
+  - id: siam_paragon_then_count
+    thread_id: mt-paragon-count
+    turns:
+      - query: Which shops are in Siam Paragon?
+        expectations:
+          expected_status: 200
+          required_source_shop_names: [Kinokuniya, Gourmet Market, Rolex, H&M]
+          expected_source_count: 4
+          response_contains_all: [Kinokuniya, Gourmet Market, Rolex, H&M]
+      # Anaphoric count over the inherited Siam Paragon scope.
+      - query: How many of them are there?
+        expectations:
+          expected_status: 200
+          expected_count: 4
+          required_source_shop_names: [Kinokuniya, Gourmet Market, Rolex, H&M]
+          expected_source_count: 4
+
+  - id: beauty_then_floor_g
+    thread_id: mt-beauty-floor
+    turns:
+      - query: Which beauty shops are available?
+        expectations:
+          expected_status: 200
+          required_source_shop_names: [Sephora, Lush]
+          expected_source_count: 2
+          response_contains_all: [Sephora, Lush]
+      # Anaphoric: narrow the beauty shops to floor G -> Sephora only.
+      - query: Which of those are on floor G?
+        expectations:
+          expected_status: 200
+          required_source_shop_names: [Sephora]
+          forbidden_source_shop_names: [Lush]
+          expected_source_count: 1
+          response_contains_any: [Sephora]
