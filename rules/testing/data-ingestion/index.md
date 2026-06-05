@@ -83,8 +83,10 @@ reruns stay idempotent, and overnight/time-range filters work through the real Q
 
 - Build small in-memory datasets from the active contract examples; do not rely only on a
   full source file fixture.
-- Run `python3 -m unittest discover -s tests` before handoff; the default run must pass
-  without containers, network access, or API keys.
+- Run `make test` before handoff; the default run must pass without containers, network
+  access, or API keys.
+- Run `python3 -m unittest discover -s tests` as a supplementary compatibility check when
+  data-ingestion changes affect unittest-discoverable tests.
 
 ## Verification Checklist
 

@@ -57,6 +57,16 @@ Mandatory planning phase before implementation or task execution:
 5. If the graph shows broad parallel work, load `subagent-orchestration`; if it shows slow non-interactive work, load `background-worker`; if it shows requirement/ADR/rules gates, load `work-governance-skill`.
 6. Do not start implementation until the planning phase is complete, unless the user explicitly approves skipping it.
 
+Mandatory business usecase fitness before using a reference repo or judging existing implementation:
+
+1. Business use cases are the primary decision anchor: capture persona/user, workflow, outcome, success criteria, constraints, and non-goals before deciding architecture, stack, agent design, docs, or deck claims.
+2. Reference repos and existing implementation are evidence sources only; do not treat "repo X does this" or "this was already built" as sufficient rationale.
+3. When the user says to follow another repo or asks whether the current repo is reasonable, load `mhok-research-layer` and produce a neutral fit matrix before implementation:
+   `Item | Business need | Target evidence | Reference evidence | Use/Adapt/Do not use/Gap | Why | Risk | Validation`.
+4. Do not inherit dependencies, infrastructure, models, frameworks, or agent architecture from a reference repo unless the business use case needs it, the target repo already declares it, an ADR/plan justifies it, or the user explicitly approves it.
+5. Include the strongest known reason against the recommendation and mark missing evidence as `Gap/Ask`, not a guess.
+6. For docs/deck claims such as "aligned with <repo>", keep a source-backed link to the fit matrix.
+
 Mandatory gate before implementing code, tests, or docs:
 
 1. Capture the business requirement first: goal, scope, non-goals, constraints, success criteria, and affected systems.

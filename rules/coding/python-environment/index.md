@@ -2,7 +2,9 @@
 
 ## Environment Tooling
 
-- Use `uv venv` to create the project Python virtual environment.
+- Prefer `uv venv` for new project Python virtual environments; if the repo already
+  provides a checked-in Makefile target that creates `.venv`, use that target for
+  consistency.
 - Use the project-local virtual environment for all Python commands.
 - Do not rely on a globally installed Python package when the project needs that dependency.
 
@@ -20,6 +22,12 @@ Use:
 ```bash
 uv venv
 uv pip install -r requirements.txt
+```
+
+Or use the repo-provided setup target when present:
+
+```bash
+make setup
 ```
 
 ## Update Rules

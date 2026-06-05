@@ -23,6 +23,7 @@ src/
 
 - `libs/` — see `libs/index.md`.
 - `data-ingestion/` — see `data-ingestion/index.md`.
+- `mall_chatbot/` — see `mall-chatbot/index.md`.
 - `python-environment/` — see `python-environment/index.md`.
 
 ## Ingestor Convention

@@ -16,3 +16,4 @@ Testing must prove that the implementation satisfies the business requirement an
 
 - `libs/` — see `libs/index.md`.
 - `data-ingestion/` — see `data-ingestion/index.md`.
+- `mall_chatbot/` — see `mall-chatbot/index.md`.

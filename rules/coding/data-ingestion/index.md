@@ -45,10 +45,6 @@ Read in this order:
 ```text
 src/ingestor/
   main.py
-  config/
-    manage.py
-    pipeline.yaml
-    module_config.yaml
   pipeline/main.py
   stages/
     base.py
@@ -58,6 +54,10 @@ src/ingestor/
     normalizer/
     feature_builder/
     writer/
+config/
+  manage.py
+  pipeline.yaml
+  module_config.yaml
 scripts/ingest.py
 ```
 

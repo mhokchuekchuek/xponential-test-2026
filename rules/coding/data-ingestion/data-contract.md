@@ -73,6 +73,8 @@ Each source row becomes one document (no row is dropped before this stage):
 
 - Stable ids make repeated runs upsert the same vector points.
 - Duplicate natural keys resolve to the same id.
+- A deterministic row-number fallback is allowed only when the configured natural key is
+  unavailable; do not use row number as the primary id strategy.
 - Never create duplicate vector points for the same logical record.
 
 ## Must Not
@@ -81,5 +83,5 @@ Each source row becomes one document (no row is dropped before this stage):
   document/write stages with its data-quality metadata.
 - Do not store unnormalized values in filterable payload fields when the contract requires
   canonical values.
-- Do not use row number or random UUID as the vector id.
+- Do not use row number as the primary vector id or use random UUIDs.
 - Do not place schema or document entity definitions in a central code file.

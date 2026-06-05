@@ -57,7 +57,10 @@ modules:
 
 schemas:
   <record_schema>:
-    <field_name>: <logical_type>
+    fields:
+      <field_name>:
+        type: <logical_type>
+        required: true|false
 ```
 
 ## Must Not
